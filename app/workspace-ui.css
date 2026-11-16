@@ -149,3 +149,11 @@ body:has(.workspace-ui) .rainbow-ring::after {
     font-size: 1rem;
   }
 }
+
+/* Phone Home: an expanded widget (PhoneWidgetFrame) reads as a page rather
+   than a card on a page, so its outermost card loses its chrome. */
+[data-phone-expanded] [data-ui="widget-card"]:not([data-ui="widget-card"] *) {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0;
+}

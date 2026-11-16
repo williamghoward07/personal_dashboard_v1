@@ -22,6 +22,9 @@ import StarButton from '../daily-goals/StarButton'
 import WorkspaceChip from '../workspaces/WorkspaceChip'
 import TodoFormModal from '../daily-goals/TodoFormModal'
 import type { Todo } from '@/lib/types'
+import type { HomeWidgetProps } from '@/lib/home/layout'
+import { countLabel, fact, quietFact } from '@/lib/home/compact-facts'
+import CompactWidget from '../../home/CompactWidget'
 
 interface DomainData {
   educationTasksDueToday: EducationTask[]
@@ -30,7 +33,7 @@ interface DomainData {
   completionsThisWeek: DailyGoalHabitCompletion[]
 }
 
-export default function DailyGoals() {
+export default function DailyGoals({ compact = false }: HomeWidgetProps) {
   const { todayDateKey, weekStartKey, weekEndKeyExclusive } = useMemo(() => {
     const day = londonDayBoundsUTC()
     const week = londonWeekBoundsUTC()
@@ -161,6 +164,18 @@ export default function DailyGoals() {
     checklist.doneCount > 0 ? `✓ ${checklist.doneCount} done` : null,
     checklist.hiddenCount > 0 ? `+${checklist.hiddenCount} more` : null,
   ].filter(Boolean)
+
+  if (compact) {
+    const open = checklist.rows.filter((todo) => todo.completed_at === null).length
+    const f = todosLoading
+      ? quietFact('Loading…')
+      : todosError
+        ? quietFact("Couldn't load")
+        : open === 0
+          ? fact('0', 'All done')
+          : fact(String(open), `${countLabel(open, 'todo').replace(/^\d+ /, '')} left`)
+    return <CompactWidget title="Personal todos" icon={<Target className="h-4 w-4" />} accent="neutral" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <ModuleGlassCard accent="neutral" className="flex flex-col gap-4">

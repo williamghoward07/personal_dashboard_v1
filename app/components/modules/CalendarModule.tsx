@@ -12,6 +12,8 @@ import { useTimetable } from '@/lib/lectures/use-timetable'
 import { formatDueDay, londonTime } from '../lectures/work-format'
 import { dotClassFor, groupItemsByDate, type CalendarEvent, type DayItem } from '../calendar/calendarItems'
 import WidgetCard from '../WidgetCard'
+import CompactWidget from '../home/CompactWidget'
+import { nextAgendaFact, quietFact } from '@/lib/home/compact-facts'
 import TaskDetailModal from '../widgets/academic/TaskDetailModal'
 
 const AGENDA_DAYS = 14
@@ -91,7 +93,8 @@ function CalendarDay({
   )
 }
 
-export default function CalendarModule(dimensions: HomeWidgetDimensions) {
+export default function CalendarModule({ compact = false, ...dimensions }: HomeWidgetDimensions & { compact?: boolean }) {
+  const [now] = useState(() => new Date())
   const [today] = useState(() => londonToday(new Date()))
   const [rows, setRows] = useState<CalendarRows | null>(null)
   const [laterRows, setLaterRows] = useState<CalendarRows | null>(null)
@@ -174,6 +177,26 @@ export default function CalendarModule(dimensions: HomeWidgetDimensions) {
   const loading = !rows || timetable.loading
   const failed = rows?.failed || (timetable.error && timetable.error !== 'not_configured')
   const nextFailed = laterRows?.failed
+
+  if (compact) {
+    const groups: DateGroup[] = days.length === 0 && later ? [later] : days
+    const entries = groups.map(([date, items]) => [
+      date,
+      items.map((item) => ({
+        title: item.title,
+        start: item.kind === 'calendar' ? (item.allDay ? null : item.start) : item.kind === 'session' ? item.start ?? null : null,
+      })),
+    ] as const)
+    const hasItems = entries.some(([, items]) => items.length > 0)
+    const f = loading
+      ? quietFact('Loading…')
+      : !hasItems && (needsReconnect || laterRows?.needsReconnect)
+        ? quietFact('Reconnect Google Calendar')
+        : !hasItems && days.length === 0 && !laterRows
+          ? quietFact('Loading…')
+          : nextAgendaFact(entries, now)
+    return <CompactWidget title="Calendar" icon={<CalendarDays className="h-4 w-4" />} accent="neutral" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <>

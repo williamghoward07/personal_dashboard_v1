@@ -19,6 +19,8 @@ import {
 } from '@/lib/app-launcher/launcher-selection'
 import { useAppSettings } from '../../settings/SettingsProvider'
 import WidgetCard from '../../WidgetCard'
+import CompactWidget from '../../home/CompactWidget'
+import { quietFact } from '@/lib/home/compact-facts'
 import FaviconTile from './FaviconTile'
 import LauncherMenu from './LauncherMenu'
 import LauncherDialog, { LAUNCHER_LABEL_CLASS, LAUNCHER_TILE_CLASS, LauncherApp } from './LauncherDialog'
@@ -43,7 +45,7 @@ const SEED_MARKER_ID = 'done'
  * read once, to seed it for an existing user (CLAUDE.md's App Library
  * section).
  */
-export default function AppLauncherGlance({ span = 1, height }: HomeWidgetProps) {
+export default function AppLauncherGlance({ span = 1, height, compact = false }: HomeWidgetProps) {
   const [links, setLinks] = useState<LauncherLink[]>([])
   const [loading, setLoading] = useState(true)
   const { settings, loading: settingsLoading, updateSettings } = useAppSettings()
@@ -109,6 +111,31 @@ export default function AppLauncherGlance({ span = 1, height }: HomeWidgetProps)
   const capacity = columns * launcherRowsForHeight(height)
   const hasOverflow = items.length > capacity
   const visibleItems = items.slice(0, hasOverflow ? capacity - 1 : capacity)
+
+  if (compact) {
+    const icon = <LayoutGrid className="h-4 w-4" />
+    if (loading || settingsLoading) {
+      const f = quietFact('Loading…')
+      return <CompactWidget title="App Launcher" icon={icon} accent="neutral" detail={f.detail} tone={f.tone} />
+    }
+    if (items.length === 0) {
+      const f = quietFact('No apps selected yet')
+      return <CompactWidget title="App Launcher" icon={icon} accent="neutral" detail={f.detail} tone={f.tone} />
+    }
+    return (
+      <CompactWidget title="App Launcher" icon={icon} accent="neutral">
+        <div aria-hidden="true" className="grid grid-cols-2 place-items-center gap-3">
+          {items.slice(0, 4).map((item) => item.type === 'link' ? (
+            <FaviconTile key={item.link.id} title={item.link.title} url={item.link.url} faviconPath={item.link.favicon_path} faviconCustomUrl={item.link.favicon_custom_url} size="md" />
+          ) : (
+            <span key={item.folder.id} className="grid h-10 w-10 grid-cols-2 grid-rows-2 gap-0.5 rounded-lg bg-surface-container-high p-0.5">
+              {item.links.slice(0, 4).map((link) => <FaviconTile key={link.id} title={link.title} url={link.url} faviconPath={link.favicon_path} faviconCustomUrl={link.favicon_custom_url} size="xs" />)}
+            </span>
+          ))}
+        </div>
+      </CompactWidget>
+    )
+  }
 
   const handleToggle = (linkId: string) => {
     updateSettings({ launcher_link_ids: toggleLauncherLink(selectedIds, linkId) })

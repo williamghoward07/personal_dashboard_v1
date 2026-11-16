@@ -9,8 +9,11 @@ import { computeHabitSchedule } from '@/lib/habits/schedule'
 import { useHabitsVersion } from '@/lib/habits/events'
 import { ProgressRing } from '@/components/ui/progress-ring'
 import HomeSectionCard from './HomeSectionCard'
+import CompactWidget from '../../home/CompactWidget'
+import { progressFact, quietFact } from '@/lib/home/compact-facts'
+import type { HomeWidgetProps } from '@/lib/home/layout'
 
-export default function HabitsGlance() {
+export default function HabitsGlance({ compact = false }: HomeWidgetProps) {
   const { todayDateKey, weekStartKey, weekEndKeyExclusive } = useMemo(() => {
     const day = londonDayBoundsUTC()
     const week = londonWeekBoundsUTC()
@@ -67,6 +70,19 @@ export default function HabitsGlance() {
   const doneCount = scheduledToday.filter((s) => s.completedToday).length
   const totalCount = scheduledToday.length
   const ringPercent = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0
+
+  if (compact) {
+    const f = loading
+      ? quietFact('Loading…')
+      : error
+        ? quietFact("Couldn't load")
+        : habits.length === 0
+          ? quietFact('No habits yet')
+          : totalCount === 0
+            ? quietFact('Nothing scheduled today')
+            : progressFact(doneCount, totalCount, 'habits today')
+    return <CompactWidget title="Habits" icon={<ListChecks className="h-4 w-4" />} accent="purple" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <HomeSectionCard href="/habits" title="Habits" icon={<ListChecks className="h-4 w-4" />} accent="purple">

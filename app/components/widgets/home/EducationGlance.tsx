@@ -8,10 +8,12 @@ import { widgetDensity, type HomeWidgetDimensions } from '@/lib/home/widget-cont
 import { londonDayBoundsUTC } from '@/lib/google/london-day'
 import { formatDueDay } from '../../lectures/work-format'
 import HomeSectionCard from './HomeSectionCard'
+import CompactWidget from '../../home/CompactWidget'
+import { nextDueFact, quietFact } from '@/lib/home/compact-facts'
 
 const MAX_ROWS = 10
 
-export default function EducationGlance(dimensions: HomeWidgetDimensions) {
+export default function EducationGlance({ compact = false, ...dimensions }: HomeWidgetDimensions & { compact?: boolean }) {
   const [tasks, setTasks] = useState<Task[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -30,6 +32,13 @@ export default function EducationGlance(dimensions: HomeWidgetDimensions) {
 
   const density = widgetDensity(dimensions)
   const shown = tasks.slice(0, [3, 6, MAX_ROWS][density])
+
+  if (compact) {
+    const f = loading
+      ? quietFact('Loading…')
+      : nextDueFact(tasks.map((t) => ({ title: t.title, dueOn: t.due_date })), londonDayBoundsUTC().startDateKey, 'Nothing due soon')
+    return <CompactWidget title="Education" icon={<GraduationCap className="h-4 w-4" />} accent="orange" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <HomeSectionCard href="/education" title="Education" icon={<GraduationCap className="h-4 w-4" />} accent="orange">

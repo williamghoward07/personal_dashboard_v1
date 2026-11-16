@@ -8,8 +8,11 @@ import { londonWeekBoundsUTC } from '@/lib/google/london-day'
 import { computeWeeklyProgress } from '@/lib/habits/schedule'
 import { ProgressRing } from '@/components/ui/progress-ring'
 import HomeSectionCard from './HomeSectionCard'
+import CompactWidget from '../../home/CompactWidget'
+import { fact, quietFact } from '@/lib/home/compact-facts'
+import type { HomeWidgetProps } from '@/lib/home/layout'
 
-export default function HealthGlance() {
+export default function HealthGlance({ compact = false }: HomeWidgetProps) {
   const { weekStartKey, weekEndKeyExclusive } = useMemo(() => {
     const week = londonWeekBoundsUTC()
     return { weekStartKey: week.startDateKey, weekEndKeyExclusive: week.endDateKey }
@@ -59,6 +62,18 @@ export default function HealthGlance() {
       })),
     [habits, completions, weekStartKey, weekEndKeyExclusive]
   )
+
+  if (compact) {
+    const first = rings[0]
+    const f = loading
+      ? quietFact('Loading…')
+      : error
+        ? quietFact("Couldn't load")
+        : !first
+          ? quietFact('No health habits yet')
+          : fact(`${first.progress.completed}/${first.progress.target}`, `${first.habit.name} this week`)
+    return <CompactWidget title="Health" icon={<Heart className="h-4 w-4" />} accent="mint" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <HomeSectionCard href="/health" title="Health" icon={<Heart className="h-4 w-4" />} accent="mint">

@@ -2,6 +2,8 @@
 
 import { DollarSign } from 'lucide-react'
 import HomeSectionCard from './HomeSectionCard'
+import CompactWidget from '../../home/CompactWidget'
+import { fact, quietFact } from '@/lib/home/compact-facts'
 import { useAccounts } from '@/lib/money/use-accounts'
 import { useTransactions } from '@/lib/money/use-transactions'
 import { useStarlingBalances } from '@/lib/money/use-starling-balances'
@@ -49,7 +51,7 @@ function TransactionRow({ transaction, account, expanded }: {
   )
 }
 
-export default function MoneyGlance(dimensions: HomeWidgetDimensions) {
+export default function MoneyGlance({ compact = false, ...dimensions }: HomeWidgetDimensions & { compact?: boolean }) {
   const { accounts, loading: accountsLoading } = useAccounts()
   const { transactions, loading: transactionsLoading } = useTransactions()
   const { state: starlingState } = useStarlingBalances()
@@ -81,6 +83,21 @@ export default function MoneyGlance(dimensions: HomeWidgetDimensions) {
     .slice()
     .sort((a, b) => b.date.localeCompare(a.date) || b.created_at.localeCompare(a.created_at))
     .slice(0, [2, 5, 9][density])
+
+  if (compact) {
+    const first = [...totalsByCurrency].find(([, group]) => group.balances.length > 0)
+    const f = accountsLoading || transactionsLoading
+      ? quietFact('Loading…')
+      : accounts.length === 0
+        ? quietFact('No accounts yet')
+        : !first
+          ? quietFact('Loading balance…')
+          : fact(
+              formatMoney(computeOverallBalance(first[1].balances).minorUnits, first[0]),
+              `${formatMoney(overallNetChangeMinorUnits(first[1].accounts, transactions, 'month'), first[0], true)} · 30 days`,
+            )
+    return <CompactWidget title="Money" icon={<DollarSign className="h-4 w-4" />} accent="blue" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <HomeSectionCard href="/money" title="Money" icon={<DollarSign className="h-4 w-4" />} accent="blue">

@@ -9,6 +9,8 @@ import { widgetDensity, type HomeWidgetDimensions } from '@/lib/home/widget-cont
 import { formatDueDay } from '../../lectures/work-format'
 import WidgetCard from '../../WidgetCard'
 import { ACCENT_TEXT } from '@/lib/theme'
+import CompactWidget from '../../home/CompactWidget'
+import { fact, quietFact } from '@/lib/home/compact-facts'
 
 const MAX_ROWS = 10
 
@@ -19,7 +21,7 @@ const MAX_ROWS = 10
  * directly on WidgetCard with the "view all" arrow moved into the action
  * slot instead.
  */
-export default function PeopleGlance(dimensions: HomeWidgetDimensions) {
+export default function PeopleGlance({ compact = false, ...dimensions }: HomeWidgetDimensions & { compact?: boolean }) {
   const [followUps, setFollowUps] = useState<FollowUp[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -38,6 +40,15 @@ export default function PeopleGlance(dimensions: HomeWidgetDimensions) {
 
   const density = widgetDensity(dimensions)
   const shown = followUps.slice(0, [3, 6, MAX_ROWS][density])
+
+  if (compact) {
+    const f = loading
+      ? quietFact('Loading…')
+      : followUps.length === 0
+        ? quietFact('Nothing to follow up')
+        : fact(followUps.length >= MAX_ROWS ? `${MAX_ROWS}+` : String(followUps.length), followUps[0].note)
+    return <CompactWidget title="People" icon={<Contact className="h-4 w-4" />} accent="amber" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <WidgetCard

@@ -41,7 +41,14 @@ function withHeight(entry: HomeLayoutEntry, height: unknown): HomeLayoutEntry {
 
 /** The normalised, always-valid shape the rest of the app reads/writes. */
 export interface UserSettings {
+  /** The desktop Home arrangement. */
   home_layout: HomeLayoutEntry[]
+  /**
+   * The phone Home arrangement (span 1 = half width, 2 = full width). Null
+   * until it is first customised on a phone; lib/home/phone-layout.ts derives
+   * one from `home_layout` meanwhile.
+   */
+  home_layout_phone: HomeLayoutEntry[] | null
   hidden_nav_items: string[]
   launcher_link_ids: string[]
   calendar_view: CalendarView
@@ -112,6 +119,7 @@ export function parseWeekOneStart(raw: unknown): string | null {
 export function defaultSettings(): UserSettings {
   return {
     home_layout: [],
+    home_layout_phone: null,
     hidden_nav_items: [],
     launcher_link_ids: [],
     calendar_view: 'week',
@@ -162,6 +170,7 @@ export function parseUserSettings(
   row:
     | {
         home_layout?: unknown
+        home_layout_phone?: unknown
         hidden_nav_items?: unknown
         launcher_link_ids?: unknown
         calendar_view?: unknown
@@ -174,6 +183,8 @@ export function parseUserSettings(
   if (!row) return defaultSettings()
   return {
     home_layout: parseHomeLayout(row.home_layout),
+    // Not an array (null, missing column, junk) means "never arranged on a phone".
+    home_layout_phone: Array.isArray(row.home_layout_phone) ? parseHomeLayout(row.home_layout_phone) : null,
     hidden_nav_items: parseStringArray(row.hidden_nav_items),
     launcher_link_ids: parseStringArray(row.launcher_link_ids),
     calendar_view: parseCalendarView(row.calendar_view),

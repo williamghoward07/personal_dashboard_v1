@@ -24,6 +24,12 @@ export interface HomeWidgetProps {
   width?: number
   span?: HomeWidgetSpan
   height?: number
+  /**
+   * Phone half-width card: show ONE key fact (see CompactWidget), not the
+   * full widget. Tapping the card expands it, re-rendering the same widget
+   * instance with `compact` false, so its data is not fetched again.
+   */
+  compact?: boolean
 }
 
 /**

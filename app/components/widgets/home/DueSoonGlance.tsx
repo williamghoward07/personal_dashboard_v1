@@ -8,6 +8,8 @@ import { prepOverflowCount, priorityLayout, studyPriorities, type HomeWidgetDime
 import { moduleNameMap } from '../../lectures/module-names'
 import { dueTimeLabel, formatDueDay, relativeDueLabel } from '../../lectures/work-format'
 import HomeSectionCard from './HomeSectionCard'
+import CompactWidget from '../../home/CompactWidget'
+import { quietFact, studyPriorityFact } from '@/lib/home/compact-facts'
 
 function PriorityList({
   title,
@@ -60,7 +62,7 @@ function PriorityList({
   )
 }
 
-export default function DueSoonGlance(dimensions: HomeWidgetDimensions) {
+export default function DueSoonGlance({ compact = false, ...dimensions }: HomeWidgetDimensions & { compact?: boolean }) {
   const { items, loading, error, timetableError } = useWorkItems()
   const [now] = useState(() => new Date())
   const { deadlines, overdue, prep, names, today } = useMemo(() => ({
@@ -69,6 +71,11 @@ export default function DueSoonGlance(dimensions: HomeWidgetDimensions) {
   }), [items, now])
   const layout = priorityLayout({ deadlines: deadlines.length, prep: prep.length }, dimensions)
   const prepOverflow = prepOverflowCount(prep, layout.prep, today)
+
+  if (compact) {
+    const f = loading ? quietFact('Loading…') : studyPriorityFact({ deadlines, overdue, prep }, today)
+    return <CompactWidget title="Study priorities" icon={<BookOpenCheck className="h-4 w-4" />} accent="orange" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <HomeSectionCard href="/lectures" title="Study priorities" icon={<BookOpenCheck className="h-4 w-4" />} accent="orange">

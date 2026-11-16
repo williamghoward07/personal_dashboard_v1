@@ -15,6 +15,9 @@ import {
   weekStatusLabel,
 } from '@/lib/habits/steps'
 import WidgetCard from '../../WidgetCard'
+import CompactWidget from '../../home/CompactWidget'
+import { fact, quietFact } from '@/lib/home/compact-facts'
+import type { HomeWidgetProps } from '@/lib/home/layout'
 import MorningRoutineSetupModal from '../habits/MorningRoutineSetupModal'
 
 const DISMISSED_KEY = 'home:dismissed-cards'
@@ -155,7 +158,7 @@ function Routine({
 // Home card for habits that have steps (the morning routine). Offers a
 // one-time setup when there isn't one yet; "Not now" hides that offer in
 // this browser (set one up later from Habits).
-export default function MorningRoutineCard() {
+export default function MorningRoutineCard({ compact = false }: HomeWidgetProps) {
   const { routines, checks, completions, loading, error, todayKey, weekStartKey, pastCutoff, toggleStep } =
     useMorningRoutines()
   const [dismissed, setDismissed] = useStoredIdSet(DISMISSED_KEY)
@@ -165,6 +168,27 @@ export default function MorningRoutineCard() {
   if (!loading && !error && routines.length === 0 && setupDismissed) return null
 
   const title = routines.length === 1 ? routines[0].habit.name : 'Morning routine'
+
+  if (compact) {
+    let done = 0
+    let total = 0
+    for (const { steps } of routines) {
+      const { core } = splitSteps(steps)
+      const checked = checkedStepIds(checks, todayKey)
+      total += core.length
+      done += core.filter((s) => checked.has(s.id)).length
+    }
+    const f = loading
+      ? quietFact('Loading…')
+      : error && routines.length === 0
+        ? quietFact("Couldn't load")
+        : routines.length === 0
+          ? quietFact('No routine set up')
+          : total === 0
+            ? quietFact('No steps yet')
+            : fact(`${done}/${total}`, `${title} today`)
+    return <CompactWidget title={title} icon={<Sunrise className="h-4 w-4" />} accent="purple" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <WidgetCard

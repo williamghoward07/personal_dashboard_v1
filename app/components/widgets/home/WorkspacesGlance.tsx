@@ -10,6 +10,8 @@ import type { Workspace, WorkspaceFolder } from '@/lib/types'
 import { resolveAccent } from '@/lib/workspaces/folders'
 import { rankWorkspacesForGlance, type SessionStamp } from '@/lib/workspaces/glance'
 import WidgetCard from '../../WidgetCard'
+import CompactWidget from '../../home/CompactWidget'
+import { fact, quietFact } from '@/lib/home/compact-facts'
 import { accentVars, relativeTime } from '../workspaces/shared'
 
 // Enough recent session rows to cover the few workspaces shown here.
@@ -32,7 +34,7 @@ interface GlanceData {
  * Built directly on WidgetCard (not HomeSectionCard) because each row is
  * its own link into that workspace — a whole-card link would nest anchors.
  */
-export default function WorkspacesGlance(dimensions: HomeWidgetDimensions) {
+export default function WorkspacesGlance({ compact = false, ...dimensions }: HomeWidgetDimensions & { compact?: boolean }) {
   const [data, setData] = useState<GlanceData | null>(null)
 
   useEffect(() => {
@@ -70,6 +72,15 @@ export default function WorkspacesGlance(dimensions: HomeWidgetDimensions) {
     [data, limit]
   )
   const folderName = (id: string | null) => (id ? data?.folders.find((f) => f.id === id)?.name : undefined)
+
+  if (compact) {
+    const f = !data
+      ? quietFact('Loading…')
+      : data.workspaces.length === 0
+        ? quietFact('No workspaces yet')
+        : fact(String(data.workspaces.length), rows[0] ? `Recent: ${rows[0].workspace.title}` : 'active workspaces')
+    return <CompactWidget title="Workspaces" icon={<FolderKanban className="h-4 w-4" />} accent="teal" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <WidgetCard

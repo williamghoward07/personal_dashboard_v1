@@ -14,7 +14,20 @@ export interface UseSettingsResult {
   updateSettings: (patch: UserSettingsPatch) => Promise<void>
 }
 
-const SELECT_COLUMNS = 'home_layout, hidden_nav_items, launcher_link_ids, calendar_view, work_filter, week_one_start'
+const BASE_COLUMNS = 'home_layout, hidden_nav_items, launcher_link_ids, calendar_view, work_filter, week_one_start'
+// Added by 20261116000000_home_layout_phone.sql, which may not be applied yet.
+const SELECT_COLUMNS = `${BASE_COLUMNS}, home_layout_phone`
+
+type SettingsRead = { data: unknown; error: { message: string; code?: string } | null }
+
+function readSettings(columns: string): Promise<SettingsRead> {
+  return supabase.from('user_settings').select(columns).maybeSingle() as unknown as Promise<SettingsRead>
+}
+
+/** Postgres "undefined column" for the phone layout: re-read without it. */
+function missingPhoneColumn(error: SettingsRead['error']) {
+  return Boolean(error && (error.code === '42703' || error.message.includes('home_layout_phone')))
+}
 
 // `user_settings` (supabase/migrations/20260920000000_user_settings.sql) is
 // applied by hand, per this repo's convention, so the table may not exist
@@ -32,16 +45,14 @@ export function useSettings(): UseSettingsResult {
   const [error, setError] = useState<string | null>(null)
 
   const refresh = useCallback(() => {
-    supabase
-      .from('user_settings')
-      .select(SELECT_COLUMNS)
-      .maybeSingle()
+    readSettings(SELECT_COLUMNS)
+      .then((result) => missingPhoneColumn(result.error) ? readSettings(BASE_COLUMNS) : result)
       .then(({ data, error: fetchError }) => {
         // fetchError covers: table doesn't exist yet, no permission, or
         // any other read failure. In every case, fall back to defaults
         // rather than surfacing an error — this is expected until the
         // migration is applied by hand.
-        setSettings(fetchError ? defaultSettings() : parseUserSettings(data))
+        setSettings(fetchError ? defaultSettings() : parseUserSettings(data as Parameters<typeof parseUserSettings>[0]))
         setLoading(false)
       })
   }, [])

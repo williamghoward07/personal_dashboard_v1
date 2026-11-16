@@ -31,6 +31,7 @@ A single-user personal dashboard. I'm a Geography student and use it every day; 
 - Page titles: a page publishes its context once with `usePageTitle(...)` (`lib/page-title.ts`), which feeds the breadcrumb and browser tab title. It's a hook, so keep it above any early return (see `WorkspaceDetailBoard.tsx`).
 - Nav tabs can be hidden from the settings menu (`user_settings.hidden_nav_items`); `Sidebar` and `MobileBottomNav` both read `useVisibleNavItems()`.
 - Home grid (`HomeGrid`) is user-arranged: order, column span (1–4) and hidden state persist in `user_settings.home_layout`. Adding a widget means an entry in `HOME_WIDGETS` (`lib/home/layout.ts`) and in `HOME_WIDGET_COMPONENTS` (`app/components/home/widget-registry.tsx`). Widget ids persist to the DB, so keep them stable. Don't add home widgets casually.
+- Phones (< 768px viewport) get `PhoneHomeGrid` with its own layout in `user_settings.home_layout_phone` (`lib/home/phone-layout.ts`; null = derive from the desktop order). Each device type writes only its own layout. Half-width phone cards render the widget with `compact` (one fact via `CompactWidget`); tapping expands the same instance into a full-page layer (`PhoneWidgetFrame`), so every home widget must support `compact`.
 - `/health` returns `notFound()` on purpose.
 
 ## AI

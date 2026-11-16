@@ -12,7 +12,7 @@ import {
   type DragEndEvent,
 } from '@dnd-kit/core'
 import { SortableContext, rectSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
-import { Check, Eye, LayoutGrid, RotateCcw } from 'lucide-react'
+import { Check, Eye, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   HOME_GRID_COLUMNS,
@@ -30,13 +30,18 @@ import {
   type HomeLayoutEntry,
   type HomeWidgetSpan,
 } from '@/lib/home/layout'
+import { useIsPhone } from '@/lib/home/use-is-phone'
 import { useAppSettings } from '../settings/SettingsProvider'
+import HomeHeader from './HomeHeader'
+import PhoneHomeGrid from './PhoneHomeGrid'
 import HomeWidgetFrame from './HomeWidgetFrame'
 import { homeWidgetComponent } from './widget-registry'
 
 /**
  * The home bento grid: widget order, column spans and visibility, saved per
- * user in `user_settings.home_layout`.
+ * user in `user_settings.home_layout` (desktop) and, on phones,
+ * `user_settings.home_layout_phone` (see PhoneHomeGrid). Each device type
+ * reads and writes only its own layout.
  *
  * Height is deliberately *not* fixed. `items-start` means a card is as tall
  * as its own content and no taller, and 1px implicit rows (no row gap) let
@@ -53,6 +58,15 @@ import { homeWidgetComponent } from './widget-registry'
  * and surfaces `error`.
  */
 export default function HomeGrid({ heading, query }: { heading: ReactNode; query: ReactNode }) {
+  const isPhone = useIsPhone()
+  // Unknown until hydration: mount neither grid, or every widget would
+  // mount (and fetch) twice when the right one replaces the wrong one.
+  if (isPhone === null) return <div className="flex flex-1 flex-col gap-3"><HomeHeader heading={heading} query={query} /></div>
+  return isPhone ? <PhoneHomeGrid heading={heading} query={query} /> : <DesktopHomeGrid heading={heading} query={query} />
+}
+
+/** Desktop and tablet (768px+): the 4-column masonry grid in `home_layout`. */
+function DesktopHomeGrid({ heading, query }: { heading: ReactNode; query: ReactNode }) {
   const { settings, error, updateSettings } = useAppSettings()
   const [editing, setEditing] = useState(false)
   const [previewingStudyLayout, setPreviewingStudyLayout] = useState(false)
@@ -142,16 +156,7 @@ export default function HomeGrid({ heading, query }: { heading: ReactNode; query
 
   return (
     <div className="flex flex-1 flex-col gap-3">
-      <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 md:grid-cols-[minmax(0,1fr)_minmax(16rem,32rem)_auto]">
-        <div className="col-start-1 row-start-1">{heading}</div>
-        <div className="col-span-2 col-start-1 row-start-2 min-w-0 md:col-span-1 md:col-start-2 md:row-start-1">{query}</div>
-        {!editing && (
-          <Button variant="quiet" size="sm" className="col-start-2 row-start-1 md:col-start-3" onClick={() => setEditing(true)} title="Reorder, resize and hide widgets">
-            <LayoutGrid className="h-3.5 w-3.5" />
-            Customise
-          </Button>
-        )}
-      </header>
+      <HomeHeader heading={heading} query={query} onCustomise={editing ? undefined : () => setEditing(true)} />
 
       {editing && (
         <div className="flex flex-wrap items-center justify-end gap-2">

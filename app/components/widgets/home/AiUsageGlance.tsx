@@ -7,6 +7,9 @@ import { londonDayBoundsUTC } from '@/lib/google/london-day'
 import { DAILY_CALL_CAP, isBlackboardFeature } from '@/lib/ai/constants'
 import { ProgressRing } from '@/components/ui/progress-ring'
 import HomeSectionCard from './HomeSectionCard'
+import CompactWidget from '../../home/CompactWidget'
+import { fact, quietFact } from '@/lib/home/compact-facts'
+import type { HomeWidgetProps } from '@/lib/home/layout'
 
 interface AiUsageRow {
   day: string
@@ -42,7 +45,7 @@ function londonMonthStartISO(): string {
 // daily cap are described in CLAUDE.md). Reads ai_usage directly like
 // every other glance widget reads its own table; RLS scopes it to the
 // signed-in user.
-export default function AiUsageGlance() {
+export default function AiUsageGlance({ compact = false }: HomeWidgetProps) {
   const [rows, setRows] = useState<AiUsageRow[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -79,6 +82,11 @@ export default function AiUsageGlance() {
   const byFeature = new Map<string, number>()
   for (const r of rows) byFeature.set(r.feature, (byFeature.get(r.feature) ?? 0) + 1)
   const topFeatures = [...byFeature.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3)
+
+  if (compact) {
+    const f = loading ? quietFact('Loading…') : error ? quietFact("Couldn't load") : fact(`${todayCount}/${DAILY_CALL_CAP}`, 'AI calls today')
+    return <CompactWidget title="AI Usage" icon={<Gauge className="h-4 w-4" />} accent="neutral" value={f.value} detail={f.detail} tone={f.tone} />
+  }
 
   return (
     <HomeSectionCard href="/ai-usage" title="AI Usage" icon={<Gauge className="h-4 w-4" />} accent="neutral">

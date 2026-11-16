@@ -147,9 +147,11 @@ describe('parseUserSettings', () => {
       calendar_view: 'day',
       work_filter: { tab: 'pastDue', categories: ['summative', 'lecture_prep'], modules: ['GEOG1081'] },
       week_one_start: '2026-07-20',
+      home_layout_phone: [{ id: 'calendar', span: 2, hidden: false }],
     }
     expect(parseUserSettings(row)).toEqual({
       home_layout: [{ id: 'money', span: 2, hidden: false }],
+      home_layout_phone: [{ id: 'calendar', span: 2, hidden: false }],
       hidden_nav_items: ['/todos'],
       launcher_link_ids: ['11111111-1111-1111-1111-111111111111'],
       calendar_view: 'day',
@@ -167,9 +169,11 @@ describe('parseUserSettings', () => {
         calendar_view: 'bogus',
         work_filter: 'nope',
         week_one_start: 'soon',
+        home_layout_phone: 'junk',
       })
     ).toEqual({
       home_layout: [],
+      home_layout_phone: null,
       hidden_nav_items: ['/todos'],
       launcher_link_ids: [],
       calendar_view: 'week',
@@ -182,6 +186,12 @@ describe('parseUserSettings', () => {
     const parsed = parseUserSettings({ home_layout: [], hidden_nav_items: [], launcher_link_ids: [], calendar_view: 'month' })
     expect(parsed.work_filter).toEqual(defaultWorkFilter())
     expect(parsed.week_one_start).toBeNull()
+    expect(parsed.home_layout_phone).toBeNull()
+  })
+
+  it('keeps an empty saved phone layout apart from "never arranged"', () => {
+    expect(parseUserSettings({ home_layout_phone: [] }).home_layout_phone).toEqual([])
+    expect(parseUserSettings({ home_layout_phone: null }).home_layout_phone).toBeNull()
   })
 
   it('round-trips its own output', () => {

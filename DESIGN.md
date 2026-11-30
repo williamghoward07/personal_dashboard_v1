@@ -30,6 +30,14 @@ keyboard focus without shifting content. Route tokens live in
 `app/workspace-ui.css`, activated by `.workspace-ui` in AppChrome. Root-level
 scoping also themes portalled dialogs. Shared component defaults remain dark.
 
+**Grey dark mode.** The workspace routes also have an optional dark variant:
+neutral mid-dark greys (surface `#2b2c2f`, cards `#333438`, rail `#242528`),
+never near-black, with the same sage/module accents lightened to read on grey.
+It is the `:root[data-theme="dark"]:has(.workspace-ui)` block in
+`app/workspace-ui.css`, chosen from Settings → Appearance, stored in
+localStorage (`lib/ui/theme-mode.ts`) and applied before first paint by an
+inline script in `app/layout.tsx`. Routes outside the workspace scope are unaffected.
+
 ## 1. Visual Theme & Atmosphere
 
 **Dark-only, techno-minimalist mission control.** The mood is analytical,

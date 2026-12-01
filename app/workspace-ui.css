@@ -63,6 +63,70 @@
   --glass-4-blur: 0px;
   --glass-3-shadow: none;
   --glass-4-shadow: none;
+  --ws-tab-active-bg: #e2e7dc;
+  --ws-tab-active-fg: #354830;
+  --ws-shadow-rgb: 39 43 40;
+}
+
+/* Grey dark mode: neutral mid-dark greys (not near-black), toggled from the
+   Settings menu and applied as data-theme on <html> by lib/ui/theme-mode.ts.
+   Same token names as the light block, so components need no changes. */
+:root[data-theme="dark"]:has(.workspace-ui) {
+  color-scheme: dark;
+  --background: #2b2c2f;
+  --foreground: #e6e6e8;
+  --color-background: #2b2c2f;
+  --color-foreground: #e6e6e8;
+  --color-surface: #2b2c2f;
+  --color-surface-dim: #2b2c2f;
+  --color-surface-bright: #505157;
+  --color-surface-container-lowest: #242528;
+  --color-surface-container-low: #333438;
+  --color-surface-container: #37383c;
+  --color-surface-container-high: #3e3f44;
+  --color-surface-container-highest: #47484d;
+  --color-on-surface: #e6e6e8;
+  --color-on-surface-variant: #b6b7bc;
+  --color-outline: #8a8b91;
+  --color-outline-variant: #46474c;
+  --color-border: #46474c;
+  --color-primary: #dbe8d3;
+  --color-on-primary: #142010;
+  --color-primary-container: #86a56f;
+  --color-on-primary-container: #142010;
+  --color-primary-fixed: #86a56f;
+  --color-primary-fixed-dim: #86a56f;
+  --color-secondary: #9ccad8;
+  --color-on-secondary: #0f2229;
+  --color-secondary-container: #6aa0b2;
+  --color-on-secondary-container: #0f2229;
+  --color-secondary-fixed: #9ccad8;
+  --color-secondary-fixed-dim: #9ccad8;
+  --color-tertiary: #e3bd97;
+  --color-on-tertiary: #2e1b0b;
+  --color-tertiary-container: #4d3d2e;
+  --color-on-tertiary-container: #f0d2b3;
+  --color-tertiary-fixed-dim: #c99a72;
+  --color-error: #f0948b;
+  --color-on-error: #3a0f0c;
+  --color-error-container: #55302d;
+  --color-on-error-container: #f6c0ba;
+  --color-academic-orange: #e39168;
+  --color-research-pink: #d992b8;
+  --color-habit-purple: #b9a0da;
+  --color-people-amber: #d9b866;
+  --color-bible-crimson: #e8796f;
+  --color-workspace-teal: #72b8ac;
+  --color-accent: #86a56f;
+  --glass-border: #46474c;
+  --glass-refraction-top: #46474c;
+  --glass-1-surface: #333438;
+  --glass-2-surface: #333438;
+  --glass-3-surface: #333438;
+  --glass-4-surface: #333438;
+  --ws-tab-active-bg: #444a40;
+  --ws-tab-active-fg: #dbe8d3;
+  --ws-shadow-rgb: 0 0 0;
 }
 
 body:has(.workspace-ui) :is(.label-caps, .text-label-caps) {
@@ -89,8 +153,8 @@ body:has(.workspace-ui) [data-ui="filter-tabs"] {
 }
 
 body:has(.workspace-ui) [data-ui="filter-tabs"] button[aria-pressed="true"] {
-  background: #e2e7dc;
-  color: #354830;
+  background: var(--ws-tab-active-bg);
+  color: var(--ws-tab-active-fg);
   box-shadow: none;
 }
 
@@ -103,7 +167,7 @@ body:has(.workspace-ui) [data-ui="query-modes"] {
 body:has(.workspace-ui) [data-ui="query-modes"] > div {
   background: var(--color-surface-container-low);
   border-radius: 6px;
-  box-shadow: 0 1px 2px rgb(39 43 40 / 8%);
+  box-shadow: 0 1px 2px rgb(var(--ws-shadow-rgb) / 8%);
   backdrop-filter: none;
 }
 

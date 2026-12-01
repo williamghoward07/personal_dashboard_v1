@@ -62,7 +62,7 @@
   max-height: calc(100dvh - var(--mobile-bar-height) - 80px);
   margin: 0;
   overflow-y: auto;
-  box-shadow: 0 8px 24px rgb(39 43 40 / 0.12);
+  box-shadow: 0 8px 24px rgb(var(--ws-shadow-rgb, 39 43 40) / 0.12);
 }
 
 .workspacePanel:focus-visible {
@@ -221,7 +221,7 @@
 
   .rail:not(.legacyRail):has(:focus-visible, [aria-expanded="true"]) {
     width: var(--rail-expanded-width);
-    box-shadow: 6px 0 20px rgb(39 43 40 / 0.12);
+    box-shadow: 6px 0 20px rgb(var(--ws-shadow-rgb, 39 43 40) / 0.12);
   }
 
   .rail:not(.legacyRail):has(:focus-visible, [aria-expanded="true"]) .railLabel {
@@ -381,7 +381,7 @@
 @media (min-width: 48rem) and (hover: hover) {
   .rail:not(.legacyRail):hover {
     width: var(--rail-expanded-width);
-    box-shadow: 6px 0 20px rgb(39 43 40 / 0.12);
+    box-shadow: 6px 0 20px rgb(var(--ws-shadow-rgb, 39 43 40) / 0.12);
   }
 
   .rail:not(.legacyRail):hover .railLabel {

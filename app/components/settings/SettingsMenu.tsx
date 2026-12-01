@@ -1,7 +1,9 @@
 'use client'
 
-import { Eye, EyeOff, Lock, Settings } from 'lucide-react'
+import { Eye, EyeOff, Lock, Moon, Settings, Sun } from 'lucide-react'
+import { useSyncExternalStore } from 'react'
 import { canHideNavItem, isNavItemVisible, navItems, setNavItemVisibility } from '@/lib/nav-items'
+import { applyThemeMode, readThemeMode, subscribeThemeMode } from '@/lib/ui/theme-mode'
 import Popover from '../Popover'
 import { useAppSettings } from './SettingsProvider'
 
@@ -20,6 +22,8 @@ export default function SettingsMenu({
   onOpenChange?: (open: boolean) => void
 }) {
   const { settings, updateSettings, error } = useAppSettings()
+  const theme = useSyncExternalStore(subscribeThemeMode, readThemeMode, () => 'light' as const)
+  const dark = theme === 'dark'
   const hidden = settings.hidden_nav_items
 
   const toggle = (href: string) => {
@@ -47,7 +51,39 @@ export default function SettingsMenu({
       )}
     >
       <div className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between gap-2">
+        <span className="label-caps text-on-surface-variant">Appearance</span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={dark}
+          aria-label="Dark mode"
+          onClick={() => applyThemeMode(dark ? 'light' : 'dark')}
+          className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-surface-container-high"
+        >
+          {dark ? (
+            <Moon aria-hidden className="h-4 w-4 shrink-0 text-primary-container" strokeWidth={1.75} />
+          ) : (
+            <Sun aria-hidden className="h-4 w-4 shrink-0 text-on-surface-variant" strokeWidth={1.75} />
+          )}
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="body-sm text-on-surface">Dark mode</span>
+            <span className="truncate text-[11px] text-outline">Soft grey, not black</span>
+          </span>
+          <span
+            aria-hidden
+            className={`relative h-4 w-7 shrink-0 rounded-full transition-colors ${
+              dark ? 'bg-primary-container' : 'bg-surface-container-highest'
+            }`}
+          >
+            <span
+              className={`absolute top-0.5 h-3 w-3 rounded-full bg-surface-container-lowest transition-[left] ${
+                dark ? 'left-3.5' : 'left-0.5'
+              }`}
+            />
+          </span>
+        </button>
+
+        <div className="mt-1 flex items-baseline justify-between gap-2 border-t border-outline-variant pt-3">
           <span className="label-caps text-on-surface-variant">Navigation</span>
           {hiddenCount > 0 && (
             <span className="rounded-full bg-surface-container-highest px-2 py-0.5 label-caps text-on-surface-variant">

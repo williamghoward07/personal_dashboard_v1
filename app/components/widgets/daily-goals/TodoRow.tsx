@@ -48,7 +48,7 @@ export default function TodoRow({
       aria-current={selected ? 'true' : undefined}
       className={`${styles.row} ${compact ? styles.compact : ''} ${collapsed ? styles.collapsed : ''} ${selected ? styles.selected : ''}`}
     >
-      <label className={`flex shrink-0 items-center justify-center ${compact ? 'h-8 w-8' : 'h-11 w-11'}`} onClick={(e) => e.stopPropagation()}>
+      <label className={styles.check} onClick={(e) => e.stopPropagation()}>
         <input
           type="checkbox"
           checked={completed}

@@ -3,12 +3,60 @@
     "allow": [
       "Bash(npx tsc --noEmit*)",
       "Bash(npx eslint *)",
-      "Bash(curl -s *)",
       "Bash(npx supabase migration list*)",
       "Bash(npm run lint*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.production)",
+      "Read(**/.env.development.local)",
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(git branch -D *)",
+      "Bash(gh pr merge*)",
+      "Bash(gh api *merge*)",
+      "Bash(gh repo delete*)",
+      "Bash(supabase db reset*)",
+      "Bash(npx supabase db reset*)",
+      "Bash(vercel remove*)",
+      "Bash(npx vercel remove*)",
+      "Bash(vercel env rm*)",
+      "Bash(npx vercel env rm*)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/scripts/check.sh)",
+      "Edit(/.github/workflows/**)"
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-main.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"",
+            "timeout": 600
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [

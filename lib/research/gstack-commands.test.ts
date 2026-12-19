@@ -15,6 +15,78 @@ plan-devex-review plan-eng-review plan-tune port qa qa-only retro review runaway
 scrape setup-browser-cookies setup-deploy setup-gbrain ship skillify spec sync-gbrain
 test-audit ubicloud unfreeze write-skill`.split(/\s+/)
 
+// Pack of every packed skill, from packs/skill-packs.json at ae125f2.
+const UPSTREAM_PACKS: Record<string, string> = {
+  'autoplan': 'core',
+  'benchmark': 'ops',
+  'benchmark-models': 'ops',
+  'browse': 'browser',
+  'build-check': 'release',
+  'canary': 'release',
+  'captain': 'ops',
+  'careful': 'core',
+  'ci-audit': 'ops',
+  'claude-code': 'dev-tools',
+  'codex': 'dev-tools',
+  'complexity-killer': 'ops',
+  'context-restore': 'ops',
+  'context-save': 'ops',
+  'design-consultation': 'design',
+  'design-html': 'design',
+  'design-motion': 'design',
+  'design-review': 'design',
+  'design-shotgun': 'design',
+  'design-taste': 'design',
+  'deslop-shared-libs': 'dev-tools',
+  'devex-review': 'dev-tools',
+  'diagram': 'dev-tools',
+  'digital-twin': 'dev-tools',
+  'document-generate': 'dev-tools',
+  'document-release': 'release',
+  'eval-plan': 'ops',
+  'freeze': 'core',
+  'gstack-upgrade': 'release',
+  'guard': 'dev-tools',
+  'health': 'ops',
+  'ios-clean': 'ios',
+  'ios-design-review': 'ios',
+  'ios-fix': 'ios',
+  'ios-qa': 'ios',
+  'ios-sync': 'ios',
+  'land-and-deploy': 'release',
+  'landing-report': 'release',
+  'learn': 'ops',
+  'make-pdf': 'dev-tools',
+  'merge-queue': 'release',
+  'modernize': 'release',
+  'office-hours': 'core',
+  'open-gstack-browser': 'browser',
+  'pair-agent': 'browser',
+  'plan-ceo-review': 'core',
+  'plan-design-review': 'design',
+  'plan-devex-review': 'dev-tools',
+  'plan-eng-review': 'core',
+  'plan-tune': 'dev-tools',
+  'port': 'dev-tools',
+  'qa': 'core',
+  'qa-only': 'dev-tools',
+  'retro': 'ops',
+  'review': 'core',
+  'runaway-stopper': 'ops',
+  'scrape': 'browser',
+  'setup-browser-cookies': 'browser',
+  'setup-deploy': 'release',
+  'setup-gbrain': 'gbrain',
+  'ship': 'core',
+  'skillify': 'browser',
+  'spec': 'dev-tools',
+  'sync-gbrain': 'gbrain',
+  'test-audit': 'dev-tools',
+  'ubicloud': 'ops',
+  'unfreeze': 'core',
+  'write-skill': 'dev-tools',
+}
+
 describe('GSTACK_COMMANDS', () => {
   it('covers every upstream skill exactly once', () => {
     const names = GSTACK_COMMANDS.map((c) => c.name)
@@ -26,6 +98,13 @@ describe('GSTACK_COMMANDS', () => {
     const packIds = GSTACK_PACKS.map((p) => p.id)
     for (const c of GSTACK_COMMANDS) expect(packIds).toContain(c.pack)
     for (const id of packIds) expect(GSTACK_COMMANDS.some((c) => c.pack === id)).toBe(true)
+  })
+
+  it('matches gstack\'s own pack for every packed skill', () => {
+    const packed = Object.fromEntries(
+      GSTACK_COMMANDS.filter((c) => c.pack !== 'none').map((c) => [c.name, c.pack]),
+    )
+    expect(packed).toEqual(UPSTREAM_PACKS)
   })
 
   it('marks exactly the five lean installs as installed', () => {

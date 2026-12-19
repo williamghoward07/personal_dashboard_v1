@@ -108,11 +108,11 @@ export default function GstackCommandBank() {
                   <h3 className="label-caps text-on-surface">{pack.label}</h3>
                   <span className="text-xs text-outline">{pack.blurb}</span>
                 </div>
-                <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3">
                   {items.map((c) => (
                     <li
                       key={c.name}
-                      className="flex flex-col gap-1 rounded-lg border border-outline-variant bg-surface-container p-3"
+                      className="flex flex-col gap-1 rounded-xl border border-outline-variant bg-surface-container p-4"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <code className="font-mono text-sm font-semibold text-on-surface">/{c.name}</code>

@@ -181,7 +181,8 @@ Status legend: ✅ works · ⚠️ works but rough · 🐛 known bug · 🚧 hal
   pattern).
 
 ### Research / Prompt Library (`/research`)
-- ✅ Prompt cards (click to copy), Perplexity link store (foldered).
+- ✅ Prompt cards (click to copy), Perplexity link store (foldered), gstack
+  command bank (static, searchable).
 - ❌ No search box (despite being called "searchable"), no "auto-organize",
   no home quick-copy card.
 
@@ -461,6 +462,12 @@ Markdown export (always complete, even for hidden sections).
 #### Research (`/research`)
 - Prompt library (`prompts`) and saved Perplexity chats (`perplexity_links`
   — manual link saving, no public API). The home card shows counts.
+- gstack command bank: every gstack slash command with a plain-English
+  explanation, an example of when to use it and a status badge (installed
+  lean version / overlaps / Mac only or setup / not tried), grouped by
+  gstack's packs, with search and a status filter. Static data in
+  `lib/research/gstack-commands.ts`, a snapshot of gstack commit `ae125f2`
+  (19 Dec 2026); no table.
 
 #### Alexa reminders (`app/api/alexa`, `lib/alexa/`)
 - A private Alexa skill ("Alexa, tell Study Copilot to remind me tomorrow at

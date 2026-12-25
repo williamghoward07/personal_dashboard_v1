@@ -6,7 +6,7 @@ import StudyKit
 extension View {
     /// The look of every list screen.
     func studyList() -> some View {
-        listStyle(.insetGrouped).scrollContentBackground(.hidden).background(Theme.background).foregroundStyle(Theme.text)
+        listStyle(.insetGrouped).scrollContentBackground(.hidden).background(Theme.background)
             .listSectionSpacing(.compact).contentMargins(.bottom, 24, for: .scrollContent)
     }
     /// Pull to refresh the whole app.

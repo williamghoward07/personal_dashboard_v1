@@ -154,9 +154,10 @@ public final class StudyStore {
     /// Applies a change here at once and queues it for the server.
     public func enqueue(_ write: PendingWrite) {
         for effect in write.effects { boxes[effect.table]?.apply(effect) }
-        for table in Set(write.effects.map(\.table)) { saveTable(table) }
         pending.append(write)
+        // The queue first: a table saved with a change that is not in the queue would pass for one the server has, and be lost at the next refresh.
         saveQueue()
+        if storageProblem == nil { for table in Set(write.effects.map(\.table)) { saveTable(table) } }
         startFlush()
     }
 
@@ -344,6 +345,8 @@ public final class StudyStore {
         }
         let queue: Queue = files.read("queue") ?? Queue()
         pending = queue.pending; refused = queue.refused; unmirrored = queue.unmirrored; owner = queue.owner
+        // The app may have been closed after the queue was saved and before the tables were.
+        for effect in pending.flatMap(\.effects) { boxes[effect.table]?.apply(effect) }
         if !unmirrored.isEmpty { mirrorWarning = "Saved here, but not in Microsoft To Do." }
         replies = files.read("replies") ?? [:]
         lastSynced = files.read("synced")

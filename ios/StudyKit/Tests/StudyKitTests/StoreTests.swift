@@ -155,6 +155,26 @@ final class FakeRemote: StudyRemote, @unchecked Sendable {
         #expect(other.pending.isEmpty && other.rows(Todo.self).isEmpty)
     }
 
+    /// Closed between the two files: the queue is what counts, and the tables catch up with it.
+    @Test func aChangeSavedOnlyInTheQueueShowsAndIsSentAfterAReopen() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: newID()); defer { try? FileManager.default.removeItem(at: folder) }
+        remote.supabaseDown = true
+        let store = StudyStore(remote: remote, storageDirectory: folder)
+        store.insert(Todo(id: "x", title: "A"), summary: "Add"); store.update(Todo.self, "x", [.title: "B"], summary: "Rename"); await store.flush()
+        try FileManager.default.removeItem(at: folder.appending(path: "table-todos.json"))
+        let again = StudyStore(remote: remote, storageDirectory: folder)
+        #expect(again.row(Todo.self, "x")?.title == "B"); #expect(again.pending.count == 2)
+    }
+    @Test func aChangeTheQueueCouldNotSaveIsNotLeftInATable() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: newID()); defer { try? FileManager.default.removeItem(at: folder) }
+        remote.supabaseDown = true
+        let store = StudyStore(remote: remote, storageDirectory: folder)
+        try FileManager.default.createDirectory(at: folder.appending(path: "queue.json/full"), withIntermediateDirectories: true)   // nothing can be saved in its place
+        store.insert(Todo(id: "x", title: "A"), summary: "Add"); await store.flush()
+        #expect(store.storageProblem != nil)
+        #expect(StudyStore(remote: remote, storageDirectory: folder).row(Todo.self, "x") == nil)
+    }
+
     @Test func aQueueThatCannotBeSavedIsReported() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: newID()); defer { try? FileManager.default.removeItem(at: folder) }
         let store = StudyStore(remote: remote, storageDirectory: folder)

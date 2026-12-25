@@ -58,14 +58,20 @@ export default function LinkCard({
   const [draftTitle, setDraftTitle] = useState('')
   const titleInputRef = useRef<HTMLInputElement>(null)
 
+  // Adjust state during render when the request arrives (no setState in an effect);
+  // link.title is read once for the draft.
+  const [seenRenameRequest, setSeenRenameRequest] = useState(false)
+  if (!!renameRequested !== seenRenameRequest) {
+    setSeenRenameRequest(!!renameRequested)
+    if (renameRequested) {
+      setDraftTitle(link.title)
+      setRenaming(true)
+    }
+  }
+
   useEffect(() => {
-    if (!renameRequested) return
-    setDraftTitle(link.title)
-    setRenaming(true)
-    onRenameHandled?.()
-    // Only when the request arrives; link.title is read once for the draft.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [renameRequested])
+    if (renameRequested) onRenameHandled?.()
+  }, [renameRequested, onRenameHandled])
 
   useEffect(() => {
     if (renaming) titleInputRef.current?.select()

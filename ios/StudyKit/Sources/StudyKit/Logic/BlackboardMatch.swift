@@ -482,7 +482,7 @@ public enum BlackboardMatch {
         }
     }
 
-    private static let chunkRE = JSRegex(#"\d+|\D+"#)
+    private static let chunkRE = JSRegex(#"[0-9]+|[^0-9]+"#)
 
     /// Numeric-aware, case-insensitive, locale-free: "Block 2" < "Block 10".
     private static func naturalCompare(_ a: String, _ b: String) -> Int {

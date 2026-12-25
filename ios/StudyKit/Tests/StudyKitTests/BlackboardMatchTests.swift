@@ -153,8 +153,8 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
 
 @Suite struct BbCalibrateWeekOffsetTests {
     @Test func teachingWeeksWithDatesGiveEleven() {
-        #expect(calibrate([("BLOCK 1.1, DRB, Week 1 (5 October) - Conservation", 1), ("Week 2 (12 October)", 2),
-                           ("BLOCK 1.2, DRB, Week 5 (2 November)", 5), ("Lecture slides", 2)]) == 11)
+        #expect(calibrate([("BLOCK 1.1, ABC, Week 1 (5 October) - Conservation", 1), ("Week 2 (12 October)", 2),
+                           ("BLOCK 1.2, ABC, Week 5 (2 November)", 5), ("Lecture slides", 2)]) == 11)
     }
 
     @Test func universityWeekLabelsGiveZero() {
@@ -288,7 +288,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
 }
 
 @Suite struct BbMatchTeachingWeeksTests {
-    let week1 = content("f1", "BLOCK 1.1, DRB, Week 1 (5 October) - Conservation", kind: "folder", week: 1)
+    let week1 = content("f1", "BLOCK 1.1, ABC, Week 1 (5 October) - Conservation", kind: "folder", week: 1)
     let week2 = content("f2", "Week 2 (12 October)", kind: "folder", week: 2)
     var pptx: BbContent { child(week2, "p2", "Lecture 2 slides", links: [slides("GEOG1061 Lecture 2.pptx")]) }
     var reading: BbContent {
@@ -537,10 +537,10 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
         tutorials = timetable("GEOG1071", "Human Geography", "Tutorial", ["12/11", "10/12"])
         sessions = lectures + tutorials
 
-        let l1 = content("l1", "Lecture 1: Situating the Discipline (Dr Ivan Example)", kind: "lesson")
+        let l1 = content("l1", "Lecture 1: Situating the Discipline (Dr Kim Example)", kind: "lesson")
         let l1rec = child(l1, "l1rec", "06/10/2026 : Human Geography", kind: "tool", links: [panopto("Recording")])
         let l1slides = child(l1, "l1slides", "HG_1_SLIDES.pptx", links: [slides("HG_1_SLIDES.pptx")])
-        let nature = content("nature", "Block 2: Nature (Dr Ivan Example)", kind: "folder")
+        let nature = content("nature", "Block 2: Nature (Dr Kim Example)", kind: "folder")
         let natureDates = [(2, "13/10/2026"), (3, "15/10/2026"), (4, "20/10/2026"), (5, "22/10/2026"), (6, "27/10/2026"),
                            (7, "29/10/2026"), (8, "03/11/2026"), (9, "05/11/2026"), (10, "10/11/2026")]
         let natureRows = natureDates.flatMap { n, date -> [BbContent] in
@@ -553,7 +553,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
         let chapter = child(lecture8, "chap4", "Chap. 4 - Changes in the land ….pdf", links: [file("Chap. 4 - Changes in the land.pdf")])
         let tutorial1 = child(nature, "t1", "Tutorial 1: Theory Goes Wild", kind: "folder")
         let casePack = child(tutorial1, "casepack", "2_Student_Case_Pack.pdf", links: [file("2_Student_Case_Pack.pdf")])
-        let landscape = content("landscape", "Block 2: Landscape (Dr Marijn Example)", kind: "folder")
+        let landscape = content("landscape", "Block 2: Landscape (Dr Alex Example)", kind: "folder")
         let landscapeRows = [11, 12, 19].flatMap { n -> [BbContent] in
             let title = n == 11 ? "Lecture 11: Introducing Landscape" : n == 19 ? "Lecture 19: Writing new Landscapes" : "Lecture \(n): Landscape \(n)"
             let folder = child(landscape, "ll\(n)", title, kind: "folder")
@@ -734,7 +734,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
         lectures = timetable("GEOG1061", "Planet Under Pressure", "Lecture",
                              ["05/10", "12/10", "19/10", "26/10", "02/11", "09/11", "16/11", "23/11", "30/11", "07/12"])
         let block1 = content("b1", "Block 1 - – Environment and Conservation", kind: "folder")
-        let week2 = child(block1, "w2", "BLOCK 1.2, DRB, Week 2 (12 October)", kind: "folder")
+        let week2 = child(block1, "w2", "BLOCK 1.2, ABC, Week 2 (12 October)", kind: "folder")
         let recording = child(week2, "w2rec", "Week 2 recording", kind: "folder")
         let recordingBody = child(recording, "w2body", "ultraDocumentBody", kind: "document")
         let block2 = content("b2", "Block 2 - Biodiversity Under Pressure", kind: "folder")
@@ -900,7 +900,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
                              kind: "folder", week: 12)
         let l1 = child(week12, "l1", "Lecture 1 - Mon 5th Oct 2026, 10am, ER201", kind: "folder")
         let l1doc = child(l1, "l1doc", "ultraDocumentBody", kind: "document")
-        let fm = content("fm", "Weeks 13-15: Geographic Research (Francis Example)", kind: "folder", week: 13)
+        let fm = content("fm", "Weeks 13-15: Geographic Research (Jo Example)", kind: "folder", week: 13)
         let fm1 = child(fm, "fm1", "FM Lecture 1: What is Research?.pptx")
         let fm2 = child(fm, "fm2", "FM Lecture 2: Designing Research.pptx")
         let fm3 = child(fm, "fm3", "FM Lecture 3: Ethics & Power in Research.pptx")
@@ -1022,13 +1022,13 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
     }
 
     @Test func fileNameTakesTheUnitsNumber() {
-        let t = resolve("HG_2_Nature_SLIDES.pptx", path: ["Block 2: Nature (Dr Ivan Example)", "Lecture 2: Nature"])
+        let t = resolve("HG_2_Nature_SLIDES.pptx", path: ["Block 2: Nature (Dr Kim Example)", "Lecture 2: Nature"])
         #expect(t.ordinal == 2 && t.ordinalType == "lecture" && t.via == .ancestor)
     }
 
     @Test func neverFromPluralsBracketsOrMidSentence() {
         for title in ["Assignments and Feedback (including info about Tutorials 1 & 2 and Summative Essay)", "Reading list (Tutorial 2)",
-                      "Week 16: Quantitative Methods lecture and Practical 1 (Nick Example)",
+                      "Week 16: Quantitative Methods lecture and Practical 1 (Max Example)",
                       "Notes we discussed after the lecture 3 weeks ago", "Lectures 1-3 readings"] {
             #expect(resolve(title).ordinal == nil, "\(title)")
         }
@@ -1054,7 +1054,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
     @Test func pageInsideALectureShowsUnderOther() {
         let lectures = timetable("GEOG1071", "Human Geography", "Lecture", [
             "06/10", "13/10", "15/10", "20/10", "22/10", "27/10", "29/10", "03/11", "05/11", "10/11", "12/11", "17/11"])
-        let block = content("land", "Block 2: Landscape (Dr Marijn Example)", kind: "lesson")
+        let block = content("land", "Block 2: Landscape (Dr Alex Example)", kind: "lesson")
         let l11 = child(block, "l11", "Lecture 11: Introducing Landscape", kind: "folder")
         let inner = child(l11, "l11in", "Lecture 11: Introducing Landscape", kind: "folder")
         let doc = child(inner, "l11doc", "ultraDocumentBody", kind: "document")
@@ -1072,7 +1072,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
 
     @Test func adminBodyShowsByDate() {
         let lectures = timetable("GEOG1241", "Geographies of Crisis", "Lecture", ["12/10", "19/10", "26/10"])
-        let unit = content("u19", "Monday 19 October: Understanding the Crisis of Democracy (Prof. Noam Example)", kind: "folder")
+        let unit = content("u19", "Monday 19 October: Understanding the Crisis of Democracy (Prof. Sam Example)", kind: "folder")
         let body = child(unit, "u19doc", "ultraDocumentBody", kind: "document")
         let aiRows = [ai(unit, role: "admin", date: "2026-10-19"), ai(body, role: "admin")]
         let m = matchIn(lectures, [unit, body], on(lectures, "19/10"), ai: aiRows)
@@ -1103,7 +1103,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
     @Test func emptyFolderStandsForItself() {
         let lectures = timetable("GEOG1071", "Human Geography", "Lecture", [
             "06/10", "13/10", "15/10", "20/10", "22/10", "27/10", "29/10", "03/11", "05/11", "10/11", "12/11", "17/11"])
-        let block = content("land", "Block 2: Landscape (Dr Marijn Example)", kind: "lesson")
+        let block = content("land", "Block 2: Landscape (Dr Alex Example)", kind: "lesson")
         let l12 = child(block, "l12", "Lecture 12: Ways of Seeing", kind: "folder")
         let m = matchIn(lectures, [block, l12], on(lectures, "17/11"), ai: [ai(l12, role: "admin", type: "lecture", ordinal: 12)])
         #expect(m.other == [BBM.MatchedContent(content: l12, role: "other", href: l12.url, label: "Lecture 12: Ways of Seeing", confidence: .ordinal)])
@@ -1191,7 +1191,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
         let water = ["Hydrological Cycle", "How water structures the British landscape", "Causes and consequences of flooding",
                      "River Flow and Sediment Transport", "Solutes and Anthropogenic Sediment"].enumerated().flatMap { i, topic in
             page(block2, "w\(i + 1)", "Water Lecture \(i + 1): \(topic)",
-                 [slides("Water_\(i + 1)_RJH_26.pptx")] + (i < recorded.count ? [panopto("\(recorded[i]) : Physical Geography")] : []))
+                 [slides("Water_\(i + 1)_YY_26.pptx")] + (i < recorded.count ? [panopto("\(recorded[i]) : Physical Geography")] : []))
         }
         rows = [w12] + intro + [block1] + climate + [block2] + water
     }
@@ -1242,17 +1242,17 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
     let sessions: [TimetableSession]
     let rows: [BbContent]
     let aiRows: [BbContentAi]
-    static let week16Title = "Week 16: Quantitative Methods lecture and Practical 1 (Nick Example)"
+    static let week16Title = "Week 16: Quantitative Methods lecture and Practical 1 (Max Example)"
 
     init() {
         sessions = timetable("GEOG1222", "Introduction to Geographical Research", "Lecture", ["02/11", "16/11"])
             + timetable("GEOG1222", "Introduction to Geographical Research", "Practical", ["05/11", "12/11", "19/11"])
         let week16 = content("w16", Self.week16Title, kind: "lesson", week: 16)
-        let handout = child(week16, "handout", "igr_stats_1_NJC.doc", links: [file("igr_stats_1_NJC.doc")])
+        let handout = child(week16, "handout", "igr_stats_1_XX.doc", links: [file("igr_stats_1_XX.doc")])
         let deck = child(week16, "deck", "Lecture slides", links: [slides("igr_descriptive.pptx")])
         let rivers = child(week16, "rivers", "riversdata.xlsx", links: [file("riversdata.xlsx")])
         let video = page(week16, "video", "Video of lecture", [panopto("02/11/2026 : GEOG1222/LECT/003, GEOG1232/LECT/003")])
-        let week17 = content("w17", "Week 17 Quantitative Practical II (Nick Example)", kind: "lesson", week: 17)
+        let week17 = content("w17", "Week 17 Quantitative Practical II (Max Example)", kind: "lesson", week: 17)
         let derwent = child(week17, "derwent", "derwent.xlsx", links: [file("derwent.xlsx")])
         let stats2 = child(week17, "stats2", "igr_stats_2_2026.doc", links: [file("igr_stats_2_2026.doc")])
         rows = [week16, handout, deck, rivers] + video + [week17, derwent, stats2]
@@ -1281,8 +1281,8 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
 
     @Test func aiTypeNeverPicksBetweenTwo() {
         let lecture = aiRow(type: "lecture")
-        #expect(resolve("igr_stats_1_NJC.doc", path: [Self.week16Title], week: 16, ai: lecture).sessionType == nil)
-        #expect(resolve("igr_stats_1_NJC.doc", path: ["Week 16: Quantitative Methods"], week: 16, ai: lecture).sessionType == "lecture")
+        #expect(resolve("igr_stats_1_XX.doc", path: [Self.week16Title], week: 16, ai: lecture).sessionType == nil)
+        #expect(resolve("igr_stats_1_XX.doc", path: ["Week 16: Quantitative Methods"], week: 16, ai: lecture).sessionType == "lecture")
     }
 }
 
@@ -1308,7 +1308,7 @@ private func page(_ parent: BbContent, _ id: String, _ title: String, _ links: [
         let activities = page(area, "t1", "Tutorial 1 activities")
         let essay = child(area, "essay", "Summative Essay due 16th February 2027 by 2pm (CMP002/ESFN41)", kind: "assignment")
         // The course labels teaching weeks (offset 11): a term is never shifted by it.
-        let block = content("b12", "BLOCK 1.2, DRB, Week 2 (12 October)", kind: "folder", week: 2)
+        let block = content("b12", "BLOCK 1.2, ABC, Week 2 (12 October)", kind: "folder", week: 2)
         rows = [area] + reading + activities + [essay, block]
         aiRows = reading.map { ai($0, role: "reading", type: "tutorial") }
     }

@@ -110,6 +110,14 @@ struct SettingsLogicTests {
         let s = SettingsLogic.parse(UserSettingsRow(userId: "u", calendarView: "bogus", weekOneStart: "soon", workFilter: "nope"))
         #expect(s == .init())
     }
+    @Test func rowWithoutWorkColumns() {
+        let s = SettingsLogic.parse(UserSettingsRow(userId: "u", calendarView: "month"))
+        #expect(s.calendarView == .month && s.workFilter == .init() && s.weekOneStart == nil)
+    }
+    @Test func keepsAllAndValidLists() {
+        #expect(SettingsLogic.parseWorkFilter(["tab": "completed", "categories": "all", "modules": "all"])
+                == .init(tab: .completed, filter: .init()))
+    }
     @Test func roundTrips() {
         let f = SettingsLogic.WorkFilterSetting(tab: .completed, filter: .init(modules: ["GEOG1061", "GEOG1222"]))
         #expect(SettingsLogic.parseWorkFilter(f.json) == f)

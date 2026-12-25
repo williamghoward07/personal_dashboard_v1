@@ -139,7 +139,7 @@ struct PassageView: View {
                     if !note.isEmpty { Button("Save note") { if store.addPassageNote(note, passage: id) != nil { note = "" } } }
                     ForEach(store.rows(BiblePassageNote.self).filter { $0.passageId == id }.sorted { $0.createdAt > $1.createdAt }) { n in
                         RowText(n.noteText, PeopleLogic.formatDate(n.createdAt)).textSelection(.enabled)
-                            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { store.delete(BiblePassageNote.self, n.id, summary: "Delete note"); model.say("Deleted note") { store.insert(n, summary: "Restore note") } }.tint(Theme.danger) }
+                            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { let gone = store.delete(BiblePassageNote.self, n.id, summary: "Delete note"); model.say("Deleted note") { store.restore(gone) } }.tint(Theme.danger) }
                     }
                 }
                 Section {

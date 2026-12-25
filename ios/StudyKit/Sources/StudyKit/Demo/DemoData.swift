@@ -152,7 +152,7 @@ struct DemoData {
             put(MoneyTransaction(accountId: "demo-ac1", amount: Double(t.3) / 100, amountMinorUnits: t.3, category: t.2, date: day(-t.0), externalId: "demo-tx\(i)", merchantName: t.1, source: "starling", type: "outgoing", starlingStatus: "SETTLED"))
         }
         put(MoneyTransaction(accountId: "demo-ac1", amount: 650, amountMinorUnits: 65_000, category: "Income", date: day(-3), externalId: "demo-tx-in", merchantName: "Student Finance", source: "starling", type: "income", starlingStatus: "SETTLED"))
-        put(Integration(lastSyncedAt: Instant.string(Date().addingTimeInterval(-3600)), provider: "starling"), Integration(accountEmail: "demo@example.com", lastSyncedAt: Instant.string(Date().addingTimeInterval(-3600)), provider: "microsoft"), Integration(accountEmail: "demo@example.com", provider: "google"))
+        put(Integration(lastSyncedAt: Instant.string(Date().addingTimeInterval(-3600)), provider: "starling"), Integration(accountEmail: "demo@example.com", lastSyncedAt: Instant.string(Date().addingTimeInterval(-3600)), provider: "microsoft_onenote"), Integration(accountEmail: "demo@example.com", provider: "google"))
     }
 
     // MARK: Bible (references only)

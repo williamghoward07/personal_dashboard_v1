@@ -20,15 +20,19 @@ struct BlackboardSection: View {
                 } header: { Text("From Blackboard") } footer: { BlackboardAge() }
             }
         }
-        .task(id: [contents.count, store.rows(BbSessionOverride.self).count, store.rows(BbKeyDate.self).count, store.timetable.count]) { await match(contents) }
+        .task(id: Inputs(overrides: store.rows(BbSessionOverride.self), dates: store.rows(BbKeyDate.self), courses: store.rows(BbCourse.self), start: session.start, synced: store.lastSynced, timetable: store.timetableFetchedAt)) { await match(contents) }
     }
+
+    /// What a new match depends on. Content only changes with a sync.
+    private struct Inputs: Equatable { let overrides: [BbSessionOverride], dates: [BbKeyDate], courses: [BbCourse], start: String, synced: Date?, timetable: Date? }
 
     /// A module can have hundreds of items, so the matching runs off the main thread.
     private func match(_ contents: [BbContent]) async {
         let store = model.store, timetable = store.timetable
         guard session.source != .calendar, let one = timetable.first(where: { $0.uid == session.uid }) else { return }
         let courses = store.rows(BbCourse.self), ai = store.rows(BbContentAi.self), dates = store.rows(BbKeyDate.self), overrides = store.rows(BbSessionOverride.self), start = SettingsLogic.parseWeekOneStart(store.settings?.weekOneStart)
-        found = await Task.detached { BlackboardMatch.session(one, timetable: timetable, courses: courses, contents: contents, ai: ai, keyDates: dates, overrides: overrides, weekOneStart: start) }.value
+        let result = await Task.detached { BlackboardMatch.session(one, timetable: timetable, courses: courses, contents: contents, ai: ai, keyDates: dates, overrides: overrides, weekOneStart: start) }.value
+        if !Task.isCancelled { found = result }
     }
 
     private func row(_ item: BlackboardMatch.MatchedContent, _ group: String, _ symbol: String) -> some View {

@@ -119,6 +119,50 @@ final class FakeRemote: StudyRemote, @unchecked Sendable {
         #expect(store.pending.isEmpty)
     }
 
+    @Test func aRefusedChangeHoldsBackItsToDoPush() async {
+        remote.seed("todos", [row("a", "Old")])
+        let store = StudyStore(remote: remote, storageDirectory: nil)
+        await store.refresh()
+        remote.refuse = { if case .update = $0 { .server(status: 400, message: "No") } else { nil } }
+        store.editTodo("a", [.title: "New"]); await store.flush()
+        #expect(store.refused.count == 1 && store.pending.isEmpty && store.unmirrored.isEmpty)
+        #expect(!remote.writes.contains { if case .site = $0 { true } else { false } })
+        remote.refuse = nil
+        store.retry(store.refused[0]); await store.flush()
+        #expect(remote.writes.contains { if case .site = $0 { true } else { false } })
+    }
+
+    @Test func whatToDoRefusedIsRememberedAfterARestart() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: newID()); defer { try? FileManager.default.removeItem(at: folder) }
+        let store = StudyStore(remote: remote, storageDirectory: folder)
+        remote.refuse = { if case .site = $0 { .server(status: 404, message: "not_found") } else { nil } }
+        let todo = try #require(store.addTodo("Call")); await store.flush()
+        let again = StudyStore(remote: remote, storageDirectory: folder)
+        #expect(again.unmirrored == [todo.id] && again.holdsTodoPull && again.mirrorWarning != nil)
+        remote.refuse = nil
+        again.retryTodoMirror(); await again.flush()
+        #expect(!again.holdsTodoPull && again.mirrorWarning == nil)
+    }
+
+    @Test func anotherAccountNeverSeesOrSendsThisOnesData() async {
+        let folder = FileManager.default.temporaryDirectory.appending(path: newID()); defer { try? FileManager.default.removeItem(at: folder) }
+        let store = StudyStore(remote: remote, storageDirectory: folder)
+        store.adopt(owner: "one"); remote.supabaseDown = true
+        store.insert(Todo(id: "x", title: "Private"), summary: "Add"); await store.flush()
+        let same = StudyStore(remote: remote, storageDirectory: folder); same.adopt(owner: "one")
+        #expect(same.pending.count == 1)
+        let other = StudyStore(remote: remote, storageDirectory: folder); other.adopt(owner: "two")
+        #expect(other.pending.isEmpty && other.rows(Todo.self).isEmpty)
+    }
+
+    @Test func aQueueThatCannotBeSavedIsReported() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: newID()); defer { try? FileManager.default.removeItem(at: folder) }
+        let store = StudyStore(remote: remote, storageDirectory: folder)
+        try FileManager.default.removeItem(at: folder); try Data().write(to: folder)   // a file where the folder was
+        store.insert(Todo(id: "x", title: "A"), summary: "Add")
+        #expect(store.storageProblem != nil)
+    }
+
     @Test func aRefusedMirrorOnlyWarns() async {
         let store = StudyStore(remote: remote, storageDirectory: nil)
         remote.refuse = { if case .site = $0 { .server(status: 404, message: "not_found") } else { nil } }

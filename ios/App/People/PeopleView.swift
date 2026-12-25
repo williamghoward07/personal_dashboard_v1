@@ -194,7 +194,7 @@ struct ConversationDetail: View {
                 Button("Delete conversation", role: .destructive) { deleting = true }
             }
             .studyList().navigationTitle("Conversation").navigationBarTitleDisplayMode(.inline).toolbar { Button("Edit") { editing = true } }
-            .sheet(isPresented: $editing) { ConversationEditor(interaction: t, people: Set(who.map(\.id)), followUp: store.rows(FollowUp.self).first { $0.interactionId == id }?.note ?? "") }
+            .sheet(isPresented: $editing) { ConversationEditor(interaction: t, people: Set(who.map(\.id)), followUp: { let notes = Set(store.rows(FollowUp.self).filter { $0.interactionId == id }.map(\.note)); return notes.count == 1 ? notes.first! : "" }(), mixedNotes: Set(store.rows(FollowUp.self).filter { $0.interactionId == id }.map(\.note)).count > 1) }
             .confirmationDialog("Delete this conversation?", isPresented: $deleting, titleVisibility: .visible) { Button("Delete", role: .destructive) { store.delete(Interaction.self, id, summary: "Delete conversation"); dismiss() } }
         } else { EmptyNote("This conversation has gone", "bubble.left", "It may have been deleted on another device.") }
     }
@@ -206,6 +206,8 @@ struct ConversationEditor: View {
     @State var interaction: Interaction
     @State var people: Set<String>
     @State var followUp = ""
+    /// People here have different follow-ups, so this form leaves them alone.
+    var mixedNotes = false
     var onSaved: () -> Void = {}
     @State private var choosing = false
     @State private var query = ""
@@ -221,7 +223,7 @@ struct ConversationEditor: View {
                 Section {
                     TextField("What did you talk about?", text: $interaction.summary, axis: .vertical).lineLimit(3...10)
                     TextField("Title (optional)", text: Binding { interaction.title ?? "" } set: { interaction.title = $0.isEmpty ? nil : $0 })
-                    TextField("Bring up next time (optional)", text: $followUp, axis: .vertical)
+                    if mixedNotes { Text("Each person has their own follow-up. Edit those on their page.").font(.subheadline).foregroundStyle(Theme.secondary) } else { TextField("Bring up next time (optional)", text: $followUp, axis: .vertical) }
                 }
                 Section {
                     Picker("How", selection: $interaction.channel) { ForEach(PeopleLogic.channels, id: \.value) { Text($0.label).tag($0.value) } }
@@ -232,7 +234,7 @@ struct ConversationEditor: View {
             .navigationTitle("Conversation").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Save") { model.store.saveInteraction(interaction, people: Array(people), followUp: followUp); onSaved(); dismiss() }.disabled(people.isEmpty || interaction.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { model.store.saveInteraction(interaction, people: Array(people), followUp: followUp, keepFollowUps: mixedNotes); onSaved(); dismiss() }.disabled(people.isEmpty || interaction.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
             }
             .navigationDestination(isPresented: $choosing) {
                 List(all) { p in Button { if people.contains(p.id) { people.remove(p.id) } else { people.insert(p.id) } } label: { HStack { RowText(p.fullName, p.company); Spacer(); if people.contains(p.id) { Image(systemName: "checkmark").foregroundStyle(Theme.accent) } } }.accessibilityAddTraits(people.contains(p.id) ? .isSelected : []) }

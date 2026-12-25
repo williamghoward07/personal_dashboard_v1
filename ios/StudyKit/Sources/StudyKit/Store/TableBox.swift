@@ -69,6 +69,8 @@ public struct PendingWrite: Codable, Sendable, Hashable, Identifiable {
     /// Mirrors like the To Do push: a refusal is reported once and dropped, because the site retries on its own next pull.
     public var bestEffort: Bool
     public var error: String?
+    /// On a refused change: the mirror push that was held back with it.
+    var followers: [PendingWrite]?
 
     public init(summary: String, write: RemoteWrite, effects: [LocalEffect] = [], bestEffort: Bool = false) {
         self.summary = summary; self.write = write; self.effects = effects; self.bestEffort = bestEffort

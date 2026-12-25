@@ -25,7 +25,7 @@ extension StudyStore {
 
     /// Saves a conversation with its people. A "bring up next time" note becomes one follow-up per person, and edits keep finished ones finished.
     @discardableResult
-    public func saveInteraction(_ interaction: Interaction, people: [String], followUp: String? = nil) -> Interaction {
+    public func saveInteraction(_ interaction: Interaction, people: [String], followUp: String? = nil, keepFollowUps: Bool = false) -> Interaction {
         var saved = interaction
         if row(Interaction.self, interaction.id) == nil { saved = insert(interaction, summary: "Log conversation") } else {
             update(Interaction.self, interaction.id, [.occurredAt: .string(interaction.occurredAt), .title: JSONValue(interaction.title.nonBlank), .summary: .string(interaction.summary),
@@ -36,6 +36,7 @@ extension StudyStore {
         for id in people where !linked.contains(where: { $0.personId == id }) {
             insert(InteractionPerson(interactionId: saved.id, personId: id), onConflict: "interaction_id,person_id", summary: "Add to conversation")
         }
+        if keepFollowUps { return saved }
         let notes = rows(FollowUp.self).filter { $0.interactionId == saved.id }, wanted = followUp.nonBlank == nil ? [] : people
         for gone in notes where !wanted.contains(gone.personId) { delete(FollowUp.self, gone.id, summary: "Remove follow-up") }
         for id in wanted {

@@ -56,6 +56,9 @@ struct TodoDetail: View {
                           time: Binding { store.row(Todo.self, id)?.dueTime } set: { store.editTodo(id, [.dueTime: JSONValue($0)]) })
             }
             .onAppear { title = todo.title; notes = todo.notes ?? "" }
+            // A change from elsewhere shows here unless that field is being edited.
+            .onChange(of: todo.title) { old, new in if title == old { title = new } }
+            .onChange(of: todo.notes) { old, new in if notes == (old ?? "") { notes = new ?? "" } }
             .onChange(of: focus) { save() }.onDisappear(perform: save)
         } else { EmptyNote("This todo has gone", "checkmark.circle", "It may have been deleted on another device.") }
     }
@@ -72,8 +75,7 @@ struct TodoDetail: View {
 extension StudyStore {
     /// Deletes with an undo that puts the todo and its steps back.
     func deleteWithUndo(_ todo: Todo, _ model: AppModel) {
-        let steps = rows(Todo.self).filter { $0.parentId == todo.id }
-        deleteTodo(todo.id)
-        model.say("Deleted “\(todo.title)”") { self.restoreTodo(todo, steps: steps) }
+        let gone = deleteTodo(todo.id)
+        model.say("Deleted “\(todo.title)”") { self.restoreTodo(gone) }
     }
 }

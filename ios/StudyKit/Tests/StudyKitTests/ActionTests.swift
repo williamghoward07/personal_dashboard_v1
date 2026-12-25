@@ -66,12 +66,29 @@ import Testing
         #expect(pull.state == "held")
     }
 
-    @Test func aTodoAddedAndDeletedOfflineIsNeverSent() async throws {
+    /// The add may have reached the server even though its reply was lost, so the delete is always sent.
+    @Test func aTodoAddedAndDeletedOfflineLeavesNothingBehind() async throws {
         await remote.setOffline(true)
-        let todo = try #require(store.addTodo("Never mind")); await store.flush()
-        #expect(store.sync == .offline)
+        let todo = try #require(store.addTodo("Never mind")); store.addTodo("A step", parentId: todo.id); await store.flush()
         store.deleteTodo(todo.id)
-        #expect(store.pending.isEmpty && store.row(Todo.self, todo.id) == nil)
+        #expect(store.row(Todo.self, todo.id) == nil)
+        await remote.setOffline(false); await store.refresh()
+        #expect(store.pending.isEmpty && store.refused.isEmpty)
+        #expect(store.row(Todo.self, todo.id) == nil && !store.rows(Todo.self).contains { $0.parentId == todo.id })
+    }
+
+    @Test func undoingADeleteBringsBackEverythingThatWentWithIt() async throws {
+        let todo = try #require(store.addTodo("Read")), step = try #require(store.addTodo("Page 1", parentId: todo.id)), link = try #require(store.rows(WorkspaceLink.self).first)
+        store.linkTodo(todo.id, toSource: link.id)
+        store.restoreTodo(store.deleteTodo(todo.id))
+        let place = try #require(store.rows(Place.self).first), talks = store.rows(Interaction.self).filter { $0.placeId == place.id }.map(\.id)
+        #expect(!talks.isEmpty)
+        store.restore(store.delete(Place.self, place.id, summary: "Delete"))
+        await store.flush(); await store.refresh()
+        #expect(store.refused.isEmpty, "\(store.refused.map(\.error))")
+        #expect(store.row(Todo.self, step.id)?.parentId == todo.id)
+        #expect(store.rows(WorkspaceLinkTodo.self).contains { $0.todoId == todo.id && $0.workspaceLinkId == link.id })
+        #expect(store.rows(Interaction.self).filter { $0.placeId == place.id }.map(\.id).sorted() == talks.sorted())
     }
 
     @Test func habitsAndSteps() async throws {

@@ -39,7 +39,7 @@ struct AiUsageView: View {
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var leaving = false
-    private static let services = [("google", "Google Calendar and Contacts"), ("microsoft", "Microsoft To Do and OneNote"), ("starling", "Starling")]
+    private static let services = [("google", "Google Calendar and Contacts"), ("microsoft_onenote", "Microsoft To Do and OneNote"), ("starling", "Starling")]
 
     var body: some View {
         let store = model.store, links = store.rows(Integration.self)

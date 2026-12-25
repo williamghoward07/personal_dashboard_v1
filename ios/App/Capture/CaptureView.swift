@@ -5,8 +5,9 @@ import StudyKit
 struct CaptureView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    /// Survives closing the sheet and the app being killed.
-    @AppStorage("captureText") private var text = ""
+    /// What was typed survives closing the sheet and the app being killed. Text opened from elsewhere, and the demo's, never replaces it.
+    @AppStorage("captureText") private var stored = ""
+    @State private var text = ""
     @State private var due: String?
     @State private var time: String?
     @State private var starred = false
@@ -29,7 +30,7 @@ struct CaptureView: View {
                     if link == nil { options }
                 }
                 if let link { linkChoices(link) } else { Section { otherChoices } footer: { Text("Sorting splits a long note into todos, events and people. You check each one before it is saved.") } }
-                if !drafts.isEmpty { DraftList(drafts: $drafts) { text = "" } }
+                if !drafts.isEmpty { DraftList(drafts: $drafts) { text = ""; filed() } }
             }
             .scrollContentBackground(.hidden).background(Theme.background)
             .navigationTitle("Capture").navigationBarTitleDisplayMode(.inline)
@@ -39,7 +40,9 @@ struct CaptureView: View {
             }
             .sheet(isPresented: $choosingDate) { DueEditor(date: $due, time: $time).presentationDetents([.medium, .large]) }
             .sensoryFeedback(.success, trigger: saved)
-            .onAppear { if !prefill.isEmpty { text = prefill }; typing = true }
+            .onAppear { if !prefill.isEmpty { text = prefill } else if text.isEmpty, model.mode != .demo { text = stored }; typing = true }
+            .onChange(of: text) { if prefill.isEmpty, model.mode != .demo { stored = text } }
+            .onDisappear { model.sorting = nil }
         }
         .presentationDetents([.large])
     }
@@ -73,7 +76,7 @@ struct CaptureView: View {
 
     @ViewBuilder private var otherChoices: some View {
         Button("Keep in Inbox", systemImage: "tray") {
-            model.keepInInbox(trimmed); finish("Kept in Inbox")
+            if model.sorting != nil { dismiss() } else if model.keepInInbox(trimmed) { finish("Kept in Inbox") }
         }
         .disabled(trimmed.isEmpty)
         WorkButton {
@@ -88,10 +91,10 @@ struct CaptureView: View {
     @ViewBuilder private func linkChoices(_ url: String) -> some View {
         Section("Save this link to") {
             ForEach(model.store.recentWorkspaces.prefix(5)) { w in
-                Button(w.title, systemImage: "folder") { model.store.addLink(url, to: w.id); finish("Saved to \(w.title)") }
+                Button(w.title, systemImage: "folder") { model.store.addLink(url, to: w.id, title: linkTitle); finish("Saved to \(w.title)") }
             }
-            Button("Apps", systemImage: "square.grid.2x2") { model.store.addQuickLink(url); finish("Saved to Apps") }
-            Button("Inbox", systemImage: "tray") { model.keepInInbox(LinkLogic.domainOf(url), url: url); finish("Kept in Inbox") }
+            Button("Apps", systemImage: "square.grid.2x2") { model.store.addQuickLink(url, title: linkTitle); finish("Saved to Apps") }
+            Button("Inbox", systemImage: "tray") { if model.sorting != nil { dismiss() } else if model.keepInInbox(LinkLogic.domainOf(url), url: url) { finish("Kept in Inbox") } }
         }
     }
 
@@ -100,7 +103,10 @@ struct CaptureView: View {
         let store = model.store
         finish("Added “\(todo.title)”") { store.deleteTodo(todo.id) }
     }
-    private func finish(_ message: String, undo: (() -> Void)? = nil) { saved += 1; text = ""; model.say(message, undo: undo); dismiss() }
+    /// The words shared with a link, unless they're only its address.
+    private var linkTitle: String? { model.sorting.flatMap { $0.text.isEmpty || LinkLogic.looksLikeUrl($0.text) ? nil : $0.text } }
+    private func filed() { if let note = model.sorting { model.removeFromInbox(note); model.sorting = nil } }
+    private func finish(_ message: String, undo: (() -> Void)? = nil) { saved += 1; text = ""; filed(); model.say(message, undo: undo); dismiss() }
 }
 
 extension View {
@@ -144,7 +150,7 @@ struct DraftList: View {
             item.draft.act?.dueDate.flatMap(LondonDay.start) ?? Date()
         } set: { day in
             if let i = drafts.firstIndex(where: { $0.clientId == item.clientId }) { drafts[i].draft.act?.dueDate = LondonDay.key(day) }
-        }, displayedComponents: .date).font(.subheadline)
+        }, displayedComponents: .date).font(.subheadline).environment(\.timeZone, LondonDay.zone).environment(\.calendar, LondonDay.calendar)
     }
     private func person(_ item: LocalCaptureDraft) -> Person? { CaptureLogic.matchedPerson(item.draft, in: model.store.rows(Person.self)) }
     private func when(_ d: CaptureDraft) -> String? {

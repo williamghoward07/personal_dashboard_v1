@@ -101,18 +101,19 @@ private struct Heatmap: View {
     let habit: Habit, done: [HabitCompletion]
     var body: some View {
         let monday = LondonDay.monday(of: LondonDay.key()), today = LondonDay.key()
-        let days = Dictionary(done.map { ($0.completedOn, $0) }, uniquingKeysWith: { $1 }), met = done.count { $0.completedOn > LondonDay.shift(monday, -77) && HabitLogic.isCompletionMet(habit, $0) }
+        let days = Dictionary(done.map { ($0.completedOn, $0) }, uniquingKeysWith: { $1 }), met = done.count { $0.completedOn > LondonDay.shift(monday, -78) && HabitLogic.isCompletionMet(habit, $0) }
         HStack(spacing: 4) {
             ForEach(-11...0, id: \.self) { week in
                 VStack(spacing: 4) {
                     ForEach(0..<7, id: \.self) { d in
                         let key = LondonDay.shift(monday, week * 7 + d), status = days[key].flatMap { HabitLogic.heatmapStatus(habit, $0) }
                         RoundedRectangle(cornerRadius: 4).fill(key > today ? .clear : status == .met ? Theme.hex(habit.colour) : status == .partial ? Theme.hex(habit.colour).opacity(0.4) : Theme.well).aspectRatio(1, contentMode: .fit)
+                            .overlay { if status == .met { Circle().fill(.white).padding(4) } else if status == .partial { Circle().stroke(Theme.hex(habit.colour), lineWidth: 1.5).padding(4) } }
                     }
                 }
             }
         }
-        .accessibilityElement().accessibilityLabel("Done on \(met) days in the last 12 weeks")
+        .accessibilityElement().accessibilityLabel("Done on \(met) days in the last 12 weeks").accessibilityValue("This week: " + (0..<7).map { LondonDay.shift(monday, $0) }.filter { $0 <= today }.map { "\(CaptureLogic.shortDayLabel($0)) \(days[$0].flatMap { HabitLogic.heatmapStatus(habit, $0) }.map { $0 == .met ? "done" : "partly done" } ?? "not done")" }.joined(separator: ", "))
     }
 }
 

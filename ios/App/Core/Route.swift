@@ -38,7 +38,8 @@ enum Route: Hashable {
         case "money": self = .money
         case "bible": self = id.isEmpty ? .bible : .bibleSession(id)
         case "bible-history": self = .bibleHistory
-        case "passages": self = id.isEmpty ? .passages : .passage(id)
+        case "passages": self = .passages
+        case "passage": self = .passage(id)
         case "research": self = .research
         case "apps": self = .apps
         case "ai-usage": self = .aiUsage

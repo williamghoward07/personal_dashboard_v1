@@ -147,7 +147,7 @@ struct ModuleDetail: View {
                 Section("Topics") {
                     ForEach(store.rows(Topic.self).filter { $0.moduleId == id }.sorted { ($0.confidence ?? 0, $0.name ?? "") < ($1.confidence ?? 0, $1.name ?? "") }) { t in
                         Picker(t.name ?? "Topic", selection: Binding { t.confidence ?? 0 } set: { store.update(Topic.self, t.id, [.confidence: .init($0)], summary: "Rate topic") }) { ForEach(0...5, id: \.self) { Text($0 == 0 ? "Not rated" : "\($0) of 5").tag($0) } }
-                            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { store.delete(Topic.self, t.id, summary: "Delete topic"); model.say("Deleted topic") { store.insert(t, summary: "Restore topic") } }.tint(Theme.danger) }
+                            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { let gone = store.delete(Topic.self, t.id, summary: "Delete topic"); model.say("Deleted topic") { store.restore(gone) } }.tint(Theme.danger) }
                     }
                     TextField("Add a topic", text: $topic).onSubmit { if !topic.isEmpty { store.insert(Topic(moduleId: id, name: topic), summary: "Add topic"); topic = "" } }
                 }

@@ -27,11 +27,19 @@ struct SyncView: View {
                 Section("Microsoft To Do") {
                     Text(warning)
                     Text("Your change is saved in Study Copilot. Nothing is brought in from To Do until it accepts changes again, because that would undo yours.").font(.subheadline).foregroundStyle(Theme.secondary)
-                    Button("Dismiss") { store.mirrorWarning = nil }
+                    Button("Try again") { store.retryTodoMirror() }
+                    Button("Use what To Do has") { store.letTodoWin(); Task { await model.refresh(force: true) } }
                 }
             }
             if let problem = model.siteProblem { Section("Timetable and calendar") { Text(problem); Text("What you see is the last copy.").font(.subheadline).foregroundStyle(Theme.secondary) } }
-            if store.refused.isEmpty, store.pending.isEmpty, store.mirrorWarning == nil, model.siteProblem == nil { Label("Everything is up to date.", systemImage: "checkmark.circle").foregroundStyle(Theme.secondary) }
+            if let problem = store.storageProblem { Label(problem, systemImage: "externaldrive.badge.exclamationmark").foregroundStyle(Theme.danger) }
+            switch store.sync {
+            case .offline: Label("Offline. Showing what's on this phone.", systemImage: "wifi.slash").foregroundStyle(Theme.warning)
+            case .signInNeeded: Label("Your sign-in has ended.", systemImage: "person.crop.circle.badge.exclamationmark").foregroundStyle(Theme.warning); SignInButton()
+            case .failed(let message): Label("Couldn't sync: \(message)", systemImage: "exclamationmark.triangle").foregroundStyle(Theme.danger)
+            case .syncing, .idle: EmptyView()
+            }
+            if store.sync == .idle, store.lastSynced != nil, store.refused.isEmpty, store.pending.isEmpty, store.mirrorWarning == nil, model.siteProblem == nil { Label("Everything is up to date.", systemImage: "checkmark.circle").foregroundStyle(Theme.secondary) }
         }
         .studyList().navigationTitle("Sync").syncsOnPull(model)
     }

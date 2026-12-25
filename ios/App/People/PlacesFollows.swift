@@ -18,7 +18,7 @@ struct PlacesView: View {
                     if !met.isEmpty { Text("Met \(met.map(\.fullName).joined(separator: ", "))").font(.subheadline).foregroundStyle(Theme.secondary) }
                     if let map = PeopleLogic.mapURL(p) { OutsideLink("Map", map).font(.subheadline).buttonStyle(.borderless).frame(minHeight: 36) }
                 }
-                .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { store.delete(Place.self, p.id, summary: "Delete “\(p.name)”"); model.say("Deleted “\(p.name)”") { store.insert(p, summary: "Restore “\(p.name)”") } }.tint(Theme.danger) }
+                .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { let gone = store.delete(Place.self, p.id, summary: "Delete “\(p.name)”"); model.say("Deleted “\(p.name)”") { store.restore(gone) } }.tint(Theme.danger) }
             }
         }
         .studyList().syncsOnPull(model).searchable(text: $query).navigationTitle("Places").navigationBarTitleDisplayMode(.inline)

@@ -36,23 +36,38 @@ extension StudyStore {
 
     public func setTodoStarred(_ id: String, _ starred: Bool) { editTodo(id, [.starred: .bool(starred)]) }
 
-    public func deleteTodo(_ id: String) {
-        guard let todo = row(Todo.self, id) else { return }
-        // Never reached the server: forget it rather than create and delete it.
-        if pending.contains(where: { if case .insert(Todo.table, _, _, _) = $0.write { $0.effects.contains { $0.id == id } } else { false } }), sync == .offline {
-            return cancelUnsent(id, table: Todo.table)
-        }
-        enqueue(PendingWrite(summary: "Delete “\(todo.title)”", write: .deleteTodo(id: id), effects: removal(Todo.table, id)))
+    /// Always sent, even for a todo still waiting to be added: a lost reply can hide that the server already has it.
+    @discardableResult
+    public func deleteTodo(_ id: String) -> Deleted {
+        guard let todo = row(Todo.self, id) else { return Deleted() }
+        let effects = removal(Todo.table, id), gone = snapshot(effects)
+        enqueue(PendingWrite(summary: "Delete “\(todo.title)”", write: .deleteTodo(id: id), effects: effects))
+        return gone
     }
 
-    /// Puts back a todo that was just deleted, with its steps, as new to Microsoft To Do.
-    public func restoreTodo(_ todo: Todo, steps: [Todo] = []) {
-        for var row in [todo] + steps {
-            row.mstodoTaskId = nil; row.mstodoListId = nil; row.mstodoChecklistItemId = nil
-            insert(row, summary: "Restore “\(row.title)”")
-            push(row.id, action: "create", title: row.title)
+    /// Undoes `deleteTodo`: the todo, its steps and its links to sources come back, as new to Microsoft To Do.
+    public func restoreTodo(_ gone: Deleted) {
+        var gone = gone
+        for i in gone.rows.indices where gone.rows[i].table == Todo.table {
+            var row = gone.rows[i].row.object ?? [:]
+            for key in ["mstodo_task_id", "mstodo_list_id", "mstodo_checklist_item_id"] where row[key] != nil { row[key] = .null }
+            gone.rows[i].row = .object(row)
+        }
+        restore(gone)
+        for r in gone.rows where r.table == Todo.table { push(r.id, action: "create", title: r.row["title"].string ?? "") }
+    }
+
+    /// Sends the todos To Do refused again, as they are now.
+    public func retryTodoMirror() {
+        for id in takeUnmirrored() {
+            guard let todo = row(Todo.self, id), let now = try? JSONValue(encoding: todo) else { continue }
+            var changes = Dictionary(uniqueKeysWithValues: ["title", "notes", "due_date", "due_time", "list_id", "starred"].map { ($0, now[$0]) })
+            changes["completed"] = .bool(todo.completedAt != nil)
+            push(id, action: todo.mstodoTaskId == nil ? "create" : "update", title: todo.title, changes: todo.mstodoTaskId == nil ? nil : changes)
         }
     }
+    /// Gives up on them: the next pull may replace those todos with what To Do has.
+    public func letTodoWin() { _ = takeUnmirrored() }
 
     private func push(_ id: String, action: String, title: String, changes: [String: JSONValue]? = nil) {
         var body: [String: JSONValue] = ["todo_id": .string(id), "action": .string(action)]
@@ -62,7 +77,7 @@ extension StudyStore {
 
     /// True while a change to a linked todo has not reached To Do. A pull then would undo it, because To Do wins.
     public var holdsTodoPull: Bool {
-        mirrorWarning != nil || pending.contains { if case .site(Self.todoPushPath, _) = $0.write { true } else { false } }
+        !unmirrored.isEmpty || pending.contains { if case .site(Self.todoPushPath, _) = $0.write { true } else { false } }
     }
 
     public struct TodoPull: Sendable, Hashable {
@@ -74,6 +89,7 @@ extension StudyStore {
     /// Brings in changes made in Microsoft To Do, then reloads todos.
     @discardableResult
     public func pullTodos() async -> TodoPull {
+        if !unmirrored.isEmpty { retryTodoMirror() }
         await flush()
         guard !holdsTodoPull else {
             return TodoPull(state: "held", message: "Waiting: a change made here hasn't reached Microsoft To Do, and pulling now would undo it.")

@@ -114,6 +114,7 @@ struct SyncNote: View {
         }
     }
     private func state(_ store: StudyStore) -> (text: String, symbol: String, color: Color)? {
+        if let problem = store.storageProblem { return (problem, "externaldrive.badge.exclamationmark", Theme.danger) }
         if !store.refused.isEmpty { return ("\(store.refused.count) \(store.refused.count == 1 ? "change was" : "changes were") refused", "exclamationmark.triangle", Theme.danger) }
         if store.sync == .offline { return (store.pending.isEmpty ? "Offline. Showing what's on this phone." : "Offline. \(store.pending.count) to send.", "wifi.slash", Theme.warning) }
         if case .failed(let message) = store.sync { return ("Couldn't sync: \(message)", "exclamationmark.triangle", Theme.danger) }

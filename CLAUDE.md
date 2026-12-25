@@ -7,7 +7,7 @@ A single-user personal dashboard. I'm a Geography student and use it every day; 
 - Pure logic lives in `lib/**`, with `x.test.ts` next to `x.ts`.
 
 ## UI
-- Desktop-first (1440px+). Mobile is out of scope for now; the phone will be a future PWA.
+- The website is desktop-first (1440px+). The phone has its own native iPhone app in `ios/` (SwiftUI), so don't build phone layouts or a PWA here.
 - Bento grid: no module's card visually dominates another.
 - Every signed-in page uses the light planning workspace override in `DESIGN.md` and `app/workspace-ui.css` (scope set in `AppChrome.tsx`). Only `/design-system-test`, `/glinui-test` and `/health` keep the BIO-SYSTEM default. Preserve that route scope.
 - All UI follows `DESIGN.md`, the single source of truth for colours, typography, spacing and component styles. No hardcoded colours, fonts or spacing. Tokens: `app/globals.css` (`@theme`) and `lib/theme.ts` (accent → class maps, `MODULE_ACCENT`). `/design-system-test` renders every shared component in every variant and accent; read it before building new UI.
@@ -73,6 +73,11 @@ A single-user personal dashboard. I'm a Geography student and use it every day; 
 - All logic is in the `timer_*` / `time_breakdown` RPCs (migration `20261019010000`), using `now()` only. `time_entries` unions timer segments with the manual `workspace_time_logs`. The manual "add time" flow is untouched.
 - Auth: `lib/timer/auth.ts`. Session cookie, or `TIMER_API_TOKEN` + `TIMER_OWNER_USER_ID` on `/api/timer/*` only. `/api/timer` and `/api/cron` are public in `proxy.ts`. The daily cron (`vercel.json`) uses `CRON_SECRET`.
 
+## iPhone app (`ios/`)
+- `ios/StudyKit` is a Swift package with everything but the screens: sign-in, offline cache, queued writes, Demo data and `lib/**` ported to Swift. Mem Pal uses it too, so tell that repo when its API changes. Read `ios/StudyKit/README.md` and `ios/CONVENTIONS.md` first; why each screen is the way it is: `docs/ios/UX-AUDIT.md`.
+- Change a rule in `lib/**` and the Swift copy needs the same change and test.
+- `ios/build.sh [test]`, `ios/shots.sh <folder> <route…>` (Demo screenshots), `ios/testflight.sh` (upload).
+
 ## Checks and workflow
 - `bash scripts/check.sh` runs vitest and the typecheck. A Stop hook runs it when you change code, and CI runs it on every PR. Lint isn't in it yet because `main` has existing eslint errors, so lint the files you touch.
 - Before opening a PR, follow the `verify` skill.
@@ -81,3 +86,4 @@ A single-user personal dashboard. I'm a Geography student and use it every day; 
 ## Docs
 - `docs/FEATURE_INVENTORY.md`: what's built, how each feature behaves, and the Education + Workspaces workflow.
 - `docs/BACKLOG.md`: known bugs and the backlog.
+- `docs/ios/UX-AUDIT.md`: the phone audit, feature by feature.

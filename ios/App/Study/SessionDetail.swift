@@ -69,6 +69,7 @@ struct SessionDetail: View {
             }
             .studyList().navigationTitle(s.moduleCode ?? s.type).navigationBarTitleDisplayMode(.inline)
             .onAppear { note = s.note ?? "" }
+            .onChange(of: s.note) { old, new in if note == (old ?? "") { note = new ?? "" } }
             .onChange(of: focus) { old, _ in if old == .note { saveNote(s) } }.onDisappear { saveNote(s) }
             .onChange(of: phase) { _, now in if now == .active, let link = opened { opened = nil; if store.row(WorkspaceLink.self, link.id)?.completedAt == nil { asking = link } } }
             .confirmationDialog("Finished “\(asking?.title ?? "")”?", isPresented: Binding { asking != nil } set: { if !$0 { asking = nil } }, titleVisibility: .visible, presenting: asking) { link in
@@ -85,11 +86,11 @@ struct SessionDetail: View {
                 RowText(task.title, task.url.map(LinkLogic.domainOf), struck: task.doneAt != nil)
                 if let url = task.url.flatMap(URL.init) { Spacer(); Link(destination: url) { Image(systemName: "arrow.up.right").frame(width: 44, height: 44) }.accessibilityLabel("Open \(task.title)") }
             }
-            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { model.store.delete(SessionTask.self, task.id, summary: "Delete “\(task.title)”"); model.say("Deleted “\(task.title)”") { model.store.insert(task, summary: "Restore “\(task.title)”") } }.tint(Theme.danger) }
+            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { let gone = model.store.delete(SessionTask.self, task.id, summary: "Delete “\(task.title)”"); model.say("Deleted “\(task.title)”") { model.store.restore(gone) } }.tint(Theme.danger) }
         }
     }
     private func open(_ link: WorkspaceLink) { if let url = URL(string: link.url) { opened = link.completedAt == nil ? link : nil; openURL(url) } }
-    private func remove(_ link: WorkspaceLink) { model.store.delete(WorkspaceLink.self, link.id, summary: "Delete “\(link.title)”"); model.say("Deleted “\(link.title)”") { model.store.insert(link, summary: "Restore “\(link.title)”") } }
+    private func remove(_ link: WorkspaceLink) { let gone = model.store.delete(WorkspaceLink.self, link.id, summary: "Delete “\(link.title)”"); model.say("Deleted “\(link.title)”") { model.store.restore(gone) } }
     /// A pasted link becomes a reading in the module's workspace; without a module it stays a task with a link.
     private func addPrep(_ s: SessionWithPrep) {
         let text = newPrep.trimmingCharacters(in: .whitespacesAndNewlines); newPrep = ""

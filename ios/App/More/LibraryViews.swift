@@ -17,7 +17,7 @@ struct ResearchView: View {
                 ForEach(prompts) { p in
                     Button { UIPasteboard.general.string = p.prompt; model.say("Copied “\(p.title)”") } label: { HStack { VStack(alignment: .leading, spacing: 3) { Text(p.title); Text(p.prompt).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(2) }; Spacer(); Image(systemName: "doc.on.doc").foregroundStyle(Theme.secondary) } }
                         .accessibilityHint("Copies the prompt")
-                        .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { store.delete(Prompt.self, p.id, summary: "Delete “\(p.title)”"); model.say("Deleted “\(p.title)”") { store.insert(p, summary: "Restore “\(p.title)”") } }.tint(Theme.danger); Button("Edit", systemImage: "pencil") { prompt = p }.tint(Theme.accent) }
+                        .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { let gone = store.delete(Prompt.self, p.id, summary: "Delete “\(p.title)”"); model.say("Deleted “\(p.title)”") { store.restore(gone) } }.tint(Theme.danger); Button("Edit", systemImage: "pencil") { prompt = p }.tint(Theme.accent) }
                         .contextMenu { Button("Edit", systemImage: "pencil") { prompt = p } }
                 }
             } header: { Text("Prompts") }
@@ -25,7 +25,7 @@ struct ResearchView: View {
                 Section("Perplexity: \(name)") {
                     ForEach(links.sorted { $0.createdAt > $1.createdAt }) { l in
                         OutsideLink(l.title, l.url)
-                            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { store.delete(PerplexityLink.self, l.id, summary: "Delete “\(l.title)”"); model.say("Deleted “\(l.title)”") { store.insert(l, summary: "Restore “\(l.title)”") } }.tint(Theme.danger); Button("Edit", systemImage: "pencil") { link = l }.tint(Theme.accent) }
+                            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { let gone = store.delete(PerplexityLink.self, l.id, summary: "Delete “\(l.title)”"); model.say("Deleted “\(l.title)”") { store.restore(gone) } }.tint(Theme.danger); Button("Edit", systemImage: "pencil") { link = l }.tint(Theme.accent) }
                     }
                 }
             }

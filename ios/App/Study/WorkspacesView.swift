@@ -212,7 +212,7 @@ private struct SourcesSection: View {
             }
         }
         .swipeActions {
-            Button("Delete", systemImage: "trash", role: .destructive) { model.store.delete(WorkspaceLink.self, link.id, summary: "Delete “\(link.title)”"); model.say("Deleted “\(link.title)”") { model.store.insert(link, summary: "Restore “\(link.title)”") } }.tint(Theme.danger)
+            Button("Delete", systemImage: "trash", role: .destructive) { let gone = model.store.delete(WorkspaceLink.self, link.id, summary: "Delete “\(link.title)”"); model.say("Deleted “\(link.title)”") { model.store.restore(gone) } }.tint(Theme.danger)
             Button("Edit", systemImage: "pencil") { editing = link }.tint(Theme.accent)
         }
         .contextMenu {
@@ -323,7 +323,7 @@ private struct TimeSection: View {
             Section("Entries") {
                 ForEach(logs.prefix(30)) { l in
                     LabeledContent { Text(WorkspaceLogic.formatMinutes(l.minutes)) } label: { RowText(CaptureLogic.shortDayLabel(l.day), l.note) }
-                        .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { store.delete(WorkspaceTimeLog.self, l.id, summary: "Delete time"); model.say("Deleted \(WorkspaceLogic.formatMinutes(l.minutes))") { store.insert(l, summary: "Restore time") } }.tint(Theme.danger) }
+                        .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { let gone = store.delete(WorkspaceTimeLog.self, l.id, summary: "Delete time"); model.say("Deleted \(WorkspaceLogic.formatMinutes(l.minutes))") { store.restore(gone) } }.tint(Theme.danger) }
                 }
             }
         }

@@ -108,7 +108,7 @@ struct InboxView: View {
         List {
             if model.inbox.isEmpty { EmptyNote("Inbox is empty", "tray", "Notes you keep from Capture, and things you share from other apps, wait here until you sort them.") }
             ForEach(model.inbox) { note in
-                Button { model.removeFromInbox(note); model.sheet = .capture(note.url ?? note.text) } label: {
+                Button { model.sorting = note; model.sheet = .capture(note.url ?? note.text) } label: {
                     HStack { RowText(note.text, note.url.map(LinkLogic.domainOf) ?? note.createdAt.formatted(.relative(presentation: .named))); Spacer(); Text("Sort").foregroundStyle(Theme.accent) }
                 }
                 .swipeActions {
@@ -133,9 +133,9 @@ struct FlowRow: Layout {
         var points: [CGPoint] = [], x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0, widest: CGFloat = 0
         for view in subviews {
             let ideal = view.sizeThatFits(.unspecified), size = ideal.width > width ? view.sizeThatFits(ProposedViewSize(width: width, height: nil)) : ideal
-            if x > 0, x + size.width > width { x = 0; y += row + spacing; row = 0 }
+            if x > 0, x + size.width > width + 0.5 { x = 0; y += row + spacing; row = 0 }
             points.append(CGPoint(x: x, y: y)); x += size.width + spacing; row = max(row, size.height); widest = max(widest, x - spacing)
         }
-        return (points, CGSize(width: widest, height: y + row))
+        return (points, CGSize(width: widest.rounded(.up), height: y + row))
     }
 }

@@ -17,6 +17,10 @@ public final class StudyStore {
     public private(set) var refused: [PendingWrite] = []
     /// The last thing a mirror like Microsoft To Do refused. The change itself is saved.
     public var mirrorWarning: String?
+    /// Todos with a change Microsoft To Do refused. Kept across launches: while there are any, a pull would undo them.
+    public private(set) var unmirrored: Set<String> = []
+    /// Set when this device can't save the queue (a full disk): unsent changes would be lost if the app closed.
+    public private(set) var storageProblem: String?
     /// Goes up when this app changes the Google calendar, so screens know to fetch again.
     public internal(set) var calendarVersion = 0
 
@@ -147,7 +151,7 @@ public final class StudyStore {
         for effect in write.effects { boxes[effect.table]?.apply(effect) }
         for table in Set(write.effects.map(\.table)) { saveTable(table) }
         pending.append(write)
-        files.write(pending, "pending")
+        saveQueue()
         startFlush()
     }
 
@@ -170,9 +174,39 @@ public final class StudyStore {
                              effects: [.patch(table: T.table, id: id, fields: named)]))
     }
 
-    /// Deletes a row, and here everything the database deletes or clears with it.
-    public func delete<T: StudyRow>(_ type: T.Type, _ id: String, summary: String) {
-        enqueue(PendingWrite(summary: summary, write: .delete(table: T.table, match: [T.primaryKey: id]), effects: removal(T.table, id)))
+    /// Deletes a row, and here everything the database deletes or clears with it. Give the result to `restore` to undo it.
+    @discardableResult
+    public func delete<T: StudyRow>(_ type: T.Type, _ id: String, summary: String) -> Deleted {
+        let effects = removal(T.table, id), gone = snapshot(effects)
+        enqueue(PendingWrite(summary: summary, write: .delete(table: T.table, match: [T.primaryKey: id]), effects: effects))
+        return gone
+    }
+
+    /// Everything a delete took with it.
+    public struct Deleted: Sendable {
+        var rows: [(table: String, id: String, row: JSONValue)] = []
+        var cleared: [(table: String, id: String, fields: [String: JSONValue])] = []
+    }
+    func snapshot(_ effects: [LocalEffect]) -> Deleted {
+        var out = Deleted()
+        for effect in effects {
+            guard let row = boxes[effect.table]?.raw[effect.id] else { continue }
+            switch effect {
+            case .remove: out.rows.append((effect.table, effect.id, row))
+            case .patch(_, _, let fields): out.cleared.append((effect.table, effect.id, fields.reduce(into: [:]) { $0[$1.key] = row[$1.key] }))
+            case .put: break
+            }
+        }
+        return out
+    }
+    /// Undoes a delete: the row, the rows that went with it, and the links to it that were cleared.
+    public func restore(_ gone: Deleted, summary: String = "Undo delete") {
+        for r in gone.rows {
+            enqueue(PendingWrite(summary: summary, write: .insert(table: r.table, rows: [r.row], onConflict: types[r.table]?.primaryKey ?? "id", merge: false), effects: [.put(table: r.table, id: r.id, row: r.row)]))
+        }
+        for c in gone.cleared where boxes[c.table]?.raw[c.id] != nil {
+            enqueue(PendingWrite(summary: summary, write: .update(table: c.table, key: types[c.table]?.primaryKey ?? "id", id: c.id, fields: c.fields), effects: [.patch(table: c.table, id: c.id, fields: c.fields)]))
+        }
     }
 
     func removal(_ table: String, _ id: String) -> [LocalEffect] {
@@ -181,13 +215,6 @@ public final class StudyStore {
                 child.cascades ? removal(child.table, row.key) : [.patch(table: child.table, id: row.key, fields: [child.column: .null])]
             }
         }
-    }
-
-    /// Drops a row that only exists here, with every queued change to it.
-    func cancelUnsent(_ id: String, table: String) {
-        for effect in removal(table, id) { boxes[effect.table]?.apply(effect) }
-        pending.removeAll { $0.effects.contains { $0.id == id } || Self.subject(of: $0.write).contains(id) }
-        files.write(pending, "pending"); saveTable(table)
     }
 
     // MARK: Sending
@@ -231,17 +258,25 @@ public final class StudyStore {
                     if sync != .syncing { sync = Self.state(for: error) }
                     return
                 }
-                remove(next)
-                if next.bestEffort { mirrorWarning = Self.mirrorMessage(known) } else {
+                if next.bestEffort {
+                    if let message = Self.mirrorMessage(known) { mirrorWarning = message; unmirrored.formUnion(Self.subject(of: next.write)) }
+                    remove(next)
+                } else {
                     var failed = next; failed.error = error.localizedDescription
-                    refused.append(failed); files.write(refused, "refused")
+                    // The mirror push queued with this change must not go out without it.
+                    if let i = pending.firstIndex(where: { $0.id == next.id }), pending.indices.contains(i + 1), pending[i + 1].bestEffort, !ids.isDisjoint(with: Self.subject(of: pending[i + 1].write)) {
+                        failed.followers = [pending[i + 1]]; pending.remove(at: i + 1)
+                    }
+                    refused.append(failed)
+                    remove(next)   // saves both lists together, so stopping here can't lose it
+                    if case .insert = next.write { for case .put(let table, let id, _) in next.effects { boxes[table]?.apply(.remove(table: table, id: id)); saveTable(table) } }
                     await reload(Set(next.effects.map(\.table)))
                 }
             }
         }
     }
 
-    private func remove(_ write: PendingWrite) { pending.removeAll { $0.id == write.id }; files.write(pending, "pending") }
+    private func remove(_ write: PendingWrite) { pending.removeAll { $0.id == write.id }; saveQueue() }
     private static func usesSite(_ w: RemoteWrite) -> Bool { switch w { case .site, .deleteTodo: true; default: false } }
     private static func subject(of w: RemoteWrite) -> [String] {
         switch w { case .site(_, let body): [body["todo_id"].string].compactMap { $0 }; case .deleteTodo(let id): [id]; default: [] }
@@ -266,13 +301,34 @@ public final class StudyStore {
     }
 
     public func retry(_ write: PendingWrite) {
-        refused.removeAll { $0.id == write.id }; files.write(refused, "refused")
-        var again = write; again.error = nil
+        refused.removeAll { $0.id == write.id }
+        var again = write; again.error = nil; again.followers = nil
         enqueue(again)
+        write.followers?.forEach(enqueue)
     }
-    public func discard(_ write: PendingWrite) { refused.removeAll { $0.id == write.id }; files.write(refused, "refused") }
+    public func discard(_ write: PendingWrite) {
+        refused.removeAll { $0.id == write.id }; saveQueue()
+        Task { await reload(Set(write.effects.map(\.table))) }   // in case the first reload failed
+    }
+    /// Takes back the todos To Do refused, to send them again as they are now or to let To Do win.
+    func takeUnmirrored() -> Set<String> { defer { unmirrored = []; mirrorWarning = nil; saveQueue() }; return unmirrored }
 
     // MARK: Disk
+
+    /// Everything that exists nowhere else, saved as one file so the parts always agree.
+    private struct Queue: Codable, Sendable { var pending: [PendingWrite] = [], refused: [PendingWrite] = [], unmirrored: Set<String> = [], owner: String? }
+    @ObservationIgnored private var owner: String?
+    private func saveQueue() {
+        let saved = files.writeNow(Queue(pending: pending, refused: refused, unmirrored: unmirrored, owner: owner), "queue")
+        let problem = saved ? nil : "This phone couldn't save your latest changes, probably because it's full. Keep the app open until they're sent."
+        if storageProblem != problem { storageProblem = problem }
+    }
+    /// Says whose data this is. Someone else's cache and unsent changes are erased, never shown or sent.
+    public func adopt(owner id: String) {
+        guard owner != id else { return }
+        if owner != nil { erase() }
+        owner = id; saveQueue()
+    }
 
     private func saveTable(_ table: String) { if let box = boxes[table] { files.write(Array(box.raw.values), "table-\(table)") } }
 
@@ -281,8 +337,9 @@ public final class StudyStore {
             guard let rows: [JSONValue] = files.read("table-\(table)") else { continue }
             boxes[table]?.replace(Dictionary(rows.compactMap { row in Self.text(row[type.primaryKey]).map { ($0, row) } }, uniquingKeysWith: { $1 }))
         }
-        pending = files.read("pending") ?? []
-        refused = files.read("refused") ?? []
+        let queue: Queue = files.read("queue") ?? Queue()
+        pending = queue.pending; refused = queue.refused; unmirrored = queue.unmirrored; owner = queue.owner
+        if !unmirrored.isEmpty { mirrorWarning = "Saved here, but not in Microsoft To Do." }
         replies = files.read("replies") ?? [:]
         lastSynced = files.read("synced")
     }
@@ -291,7 +348,7 @@ public final class StudyStore {
     public func erase() {
         generation += 1
         flushTask?.cancel(); flushTask = nil
-        pending = []; refused = []; replies = [:]; lastSynced = nil; justSent = []; mirrorWarning = nil; sync = .idle
+        pending = []; refused = []; replies = [:]; lastSynced = nil; justSent = []; mirrorWarning = nil; unmirrored = []; owner = nil; sync = .idle
         for box in boxes.values { box.replace([:]); box.fetchedAt = nil }
         files.eraseAll()
     }
@@ -320,8 +377,19 @@ final class CacheFiles: Sendable {
             try? data.write(to: url, options: .atomic)
             #endif
         }
-        // The queue of unsent changes must be on disk before the user can leave the app.
-        if name == "pending" { queue.sync(execute: work) } else { queue.async(execute: work) }
+        queue.async(execute: work)
+    }
+    /// For unsent changes: on disk before the user can leave the app, and false if they couldn't be saved.
+    func writeNow(_ value: some Encodable & Sendable, _ name: String) -> Bool {
+        guard let url = directory?.appending(path: "\(name).json") else { return true }
+        return queue.sync {
+            guard let data = try? JSONEncoder().encode(value) else { return false }
+            #if os(iOS)
+            return (try? data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil
+            #else
+            return (try? data.write(to: url, options: .atomic)) != nil
+            #endif
+        }
     }
 
     func read<T: Decodable>(_ name: String) -> T? {

@@ -18,6 +18,8 @@ final class AppModel {
     var tab = AppTab.today
     var paths: [AppTab: [Route]] = [:]
     var sheet: AppSheet?
+    /// The inbox note being sorted in Capture. It leaves the inbox only once it has been saved somewhere.
+    var sorting: InboxNote?
     var toast: Toast?
 
     @ObservationIgnored let auth: AuthClient
@@ -44,11 +46,13 @@ final class AppModel {
     func restore() async {
         guard mode == .starting else { return }
         let session = try? await auth.current()
+        if let session { live.adopt(owner: session.userID) }
         if mode == .starting { mode = session == nil ? .signedOut : .live }
     }
 
     func signIn(_ authenticate: @escaping @Sendable (URL, String) async throws -> URL) async throws {
         try await auth.signIn(authenticate: authenticate)
+        if let session = try await auth.current() { live.adopt(owner: session.userID) }
         store = live; mode = .live; goHome()
         await refresh(force: true)
     }
@@ -65,7 +69,7 @@ final class AppModel {
 
     func signOut() async {
         if mode == .live { await auth.signOut(); live.erase(); TodaySnapshot.erase(); WidgetCenter.shared.reloadAllTimelines() }
-        store = live; mode = .signedOut; siteProblem = nil; inbox = []; goHome()
+        UserDefaults.standard.removeObject(forKey: "captureText"); store = live; mode = .signedOut; siteProblem = nil; inbox = []; goHome()
     }
     private func goHome() { tab = .today; paths = [:]; sheet = nil; toast = nil }
 
@@ -80,7 +84,7 @@ final class AppModel {
         let store = store
         await store.refresh()
         async let site: Void = refreshSite()
-        if store.rows(Integration.self).contains(where: { $0.provider == "microsoft" }) { _ = await store.pullTodos() }
+        if store.rows(Integration.self).contains(where: { $0.provider == "microsoft_onenote" }) { _ = await store.pullTodos() }
         await site
         if store === self.store { writeSnapshot() }
     }
@@ -98,12 +102,15 @@ final class AppModel {
 
     // MARK: Inbox
 
-    func keepInInbox(_ text: String, url: String? = nil) {
+    /// False, with a message, when it couldn't be saved.
+    @discardableResult
+    func keepInInbox(_ text: String, url: String? = nil) -> Bool {
         let note = InboxNote(text: text, url: url)
         if mode != .demo {
-            do { try note.save() } catch { say("Couldn't save that: \(error.localizedDescription)"); return }
+            do { try note.save() } catch { say("Couldn't save that: \(error.localizedDescription)"); return false }
         }
         inbox.insert(note, at: 0)
+        return true
     }
     func removeFromInbox(_ note: InboxNote) { inbox.removeAll { $0.id == note.id }; if mode != .demo { note.remove() } }
     func restoreToInbox(_ note: InboxNote) { if mode != .demo { try? note.save() }; inbox.append(note); inbox.sort { $0.createdAt > $1.createdAt } }

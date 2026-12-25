@@ -23,7 +23,7 @@ public struct AcademicYear: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, name, startDate = "start_date", createdAt = "created_at"
     }
 }
@@ -57,7 +57,7 @@ public struct Account: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, currency, externalId = "external_id", isHidden = "is_hidden", isPinned = "is_pinned", name, openingBalanceMinorUnits = "opening_balance_minor_units", source, createdAt = "created_at"
     }
 }
@@ -92,7 +92,7 @@ public struct AiUsageRow: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, day, estCostUsd = "est_cost_usd", feature, inputTokens = "input_tokens", model, outputTokens = "output_tokens", tier, createdAt = "created_at"
     }
 }
@@ -131,7 +131,7 @@ public struct BbAnnouncement: StudyRow {
         url = try c.decodeIfPresent(String.self, forKey: .url)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, bbId = "bb_id", bodyText = "body_text", courseId = "course_id", firstSeenAt = "first_seen_at", lastSeenAt = "last_seen_at", postedAt = "posted_at", readAt = "read_at", removedAt = "removed_at", title, url
     }
 }
@@ -173,7 +173,7 @@ public struct BbAssignment: StudyRow {
         url = try c.decodeIfPresent(String.self, forKey: .url)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, bbContentId = "bb_content_id", bbId = "bb_id", courseId = "course_id", doneAt = "done_at", dueAt = "due_at", firstSeenAt = "first_seen_at", isFormative = "is_formative", lastSeenAt = "last_seen_at", removedAt = "removed_at", status, title, url
     }
 }
@@ -220,7 +220,7 @@ public struct BbContent: StudyRow {
         weekLabel = try c.decodeIfPresent(Int.self, forKey: .weekLabel)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, availableFrom = "available_from", bbId = "bb_id", bodyText = "body_text", courseId = "course_id", firstSeenAt = "first_seen_at", kind, lastSeenAt = "last_seen_at", links, parentBbId = "parent_bb_id", path, removedAt = "removed_at", title, url, weekLabel = "week_label"
     }
 }
@@ -262,7 +262,7 @@ public struct BbContentAi: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, classifiedHash = "classified_hash", contentId = "content_id", explicitDate = "explicit_date", extractedHash = "extracted_hash", lectureOrdinal = "lecture_ordinal", model, readWithAi = "read_with_ai", role, sessionType = "session_type", uniWeek = "uni_week", updatedAt = "updated_at", createdAt = "created_at"
     }
 }
@@ -302,7 +302,7 @@ public struct BbCourse: StudyRow {
         workspaceId = try c.decodeIfPresent(String.self, forKey: .workspaceId)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, bbId = "bb_id", courseCode = "course_code", firstSeenAt = "first_seen_at", lastSeenAt = "last_seen_at", moduleCode = "module_code", name, removedAt = "removed_at", term, url, weekOffset = "week_offset", workspaceId = "workspace_id"
     }
 }
@@ -342,7 +342,7 @@ public struct BbGrade: StudyRow {
         score = try c.decodeIfPresent(Double.self, forKey: .score)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, assignmentId = "assignment_id", bbId = "bb_id", courseId = "course_id", displayGrade = "display_grade", feedback, firstSeenAt = "first_seen_at", lastSeenAt = "last_seen_at", possible, releasedAt = "released_at", removedAt = "removed_at", score
     }
 }
@@ -398,7 +398,7 @@ public struct BbKeyDate: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, aiDueOn = "ai_due_on", announcementId = "announcement_id", assignmentId = "assignment_id", category, contentId = "content_id", courseId = "course_id", documentId = "document_id", doneAt = "done_at", dueAt = "due_at", dueOn = "due_on", fingerprint, forSessionType = "for_session_type", forWeek = "for_week", model, quote, status, title, updatedAt = "updated_at", createdAt = "created_at"
     }
 }
@@ -424,7 +424,7 @@ public struct BbSessionOverride: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, action, contentId = "content_id", sessionUid = "session_uid", createdAt = "created_at"
     }
 }
@@ -454,7 +454,7 @@ public struct BbSyncRun: StudyRow {
         trigger = try c.decodeIfPresent(String.self, forKey: .trigger) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, counts, error, finishedAt = "finished_at", ok, startedAt = "started_at", trigger
     }
 }
@@ -484,7 +484,7 @@ public struct BiblePassage: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, book, bookOrder = "book_order", chapter, verseEnd = "verse_end", verseStart = "verse_start", createdAt = "created_at"
     }
 }
@@ -510,7 +510,7 @@ public struct BiblePassageNote: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, noteText = "note_text", passageId = "passage_id", sessionId = "session_id", createdAt = "created_at"
     }
 }
@@ -540,7 +540,7 @@ public struct BibleSessionQuestion: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, answerText = "answer_text", answeredAt = "answered_at", position, questionText = "question_text", sessionId = "session_id", createdAt = "created_at"
     }
 }
@@ -570,7 +570,7 @@ public struct BibleStudy: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, completedAt = "completed_at", details = "description", startedAt = "started_at", status, title, createdAt = "created_at"
     }
 }
@@ -602,7 +602,7 @@ public struct BibleStudySession: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, completedAt = "completed_at", passageId = "passage_id", sessionNumber = "session_number", startedAt = "started_at", studyId = "study_id", title, createdAt = "created_at"
     }
 }
@@ -628,7 +628,7 @@ public struct BibleTopic: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, label, slug, sortOrder = "sort_order", createdAt = "created_at"
     }
 }
@@ -656,7 +656,7 @@ public struct BibleTopicPassage: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, passageId = "passage_id", reason, sortOrder = "sort_order", topicId = "topic_id", createdAt = "created_at"
     }
 }
@@ -694,7 +694,7 @@ public struct CourseworkTask: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, creditWeight = "credit_weight", details = "description", dueDate = "due_date", grade, moduleId = "module_id", notes, status, title, type, createdAt = "created_at"
     }
 }
@@ -722,7 +722,7 @@ public struct EducationModule: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, name, onenoteSectionId = "onenote_section_id", onenoteSectionName = "onenote_section_name", yearId = "year_id", createdAt = "created_at"
     }
 }
@@ -752,7 +752,7 @@ public struct EducationTask: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, completedAt = "completed_at", dueDate = "due_date", moduleId = "module_id", notes, title, createdAt = "created_at"
     }
 }
@@ -784,7 +784,7 @@ public struct FollowUp: StudyRow {
         completedAt = try c.decodeIfPresent(String.self, forKey: .completedAt)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, done, dueDate = "due_date", interactionId = "interaction_id", note, personId = "person_id", createdAt = "created_at", completedAt = "completed_at"
     }
 }
@@ -830,7 +830,7 @@ public struct Habit: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, colour, daysOfWeek = "days_of_week", details = "description", frequencyType = "frequency_type", icon, isActive = "is_active", isQuantifiable = "is_quantifiable", name, sortOrder = "sort_order", targetValue = "target_value", unit, weeklyTarget = "weekly_target", widget, createdAt = "created_at"
     }
 }
@@ -856,7 +856,7 @@ public struct HabitCompletion: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, completedOn = "completed_on", habitId = "habit_id", value, createdAt = "created_at"
     }
 }
@@ -884,7 +884,7 @@ public struct HabitStep: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, habitId = "habit_id", isCore = "is_core", sortOrder = "sort_order", title, createdAt = "created_at"
     }
 }
@@ -910,7 +910,7 @@ public struct HabitStepCheck: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, checkedOn = "checked_on", habitId = "habit_id", stepId = "step_id", createdAt = "created_at"
     }
 }
@@ -934,7 +934,7 @@ public struct HiddenSpace: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, accountId = "account_id", spaceExternalId = "space_external_id", createdAt = "created_at"
     }
 }
@@ -964,7 +964,7 @@ public struct InstagramFollow: StudyRow {
         personId = try c.decodeIfPresent(String.self, forKey: .personId)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, category, displayName = "display_name", followedAt = "followed_at", handle, note, personId = "person_id"
     }
 }
@@ -997,7 +997,7 @@ public struct Integration: StudyRow {
         scopes = try c.decodeIfPresent([String].self, forKey: .scopes) ?? []
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, accountEmail = "account_email", connectedAt = "connected_at", expiresAt = "expires_at", lastError = "last_error", lastSyncedAt = "last_synced_at", provider, scopes
     }
 }
@@ -1027,7 +1027,7 @@ public struct Interaction: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, channel, occurredAt = "occurred_at", placeId = "place_id", summary, title, createdAt = "created_at"
     }
 }
@@ -1051,7 +1051,7 @@ public struct InteractionPerson: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, interactionId = "interaction_id", personId = "person_id", createdAt = "created_at"
     }
 }
@@ -1089,7 +1089,7 @@ public struct LectureSession: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, moduleCode = "module_code", noReadings = "no_readings", note, notesDoneAt = "notes_done_at", prepDoneAt = "prep_done_at", startsAt = "starts_at", title, tracked, uid, createdAt = "created_at"
     }
 }
@@ -1117,7 +1117,7 @@ public struct LinkFolder: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, archivedAt = "archived_at", color, name, sortOrder = "sort_order", createdAt = "created_at"
     }
 }
@@ -1162,7 +1162,7 @@ public struct MoneyTransaction: StudyRow {
         starlingStatus = try c.decodeIfPresent(String.self, forKey: .starlingStatus)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, accountId = "account_id", accountLabel = "account_label", amount, amountMinorUnits = "amount_minor_units", category, date, details = "description", externalId = "external_id", merchantName = "merchant_name", source, type, createdAt = "created_at", starlingStatus = "starling_status"
     }
 }
@@ -1188,7 +1188,7 @@ public struct PerplexityLink: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, folder, title, url, createdAt = "created_at"
     }
 }
@@ -1239,7 +1239,7 @@ public struct Person: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, archived, birthday, company, email, fullName = "full_name", googleResourceName = "google_resource_name", googleSyncedAt = "google_synced_at", howWeMet = "how_we_met", jobTitle = "job_title", linkedinUrl = "linkedin_url", notes, phone, photoUrl = "photo_url", tags, updatedAt = "updated_at", createdAt = "created_at"
     }
 }
@@ -1271,7 +1271,7 @@ public struct Place: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, address, category, latitude, longitude, name, notes, createdAt = "created_at"
     }
 }
@@ -1295,7 +1295,7 @@ public struct Prompt: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, prompt, title, createdAt = "created_at"
     }
 }
@@ -1333,7 +1333,7 @@ public struct QuickLink: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, archivedAt = "archived_at", faviconCustomUrl = "favicon_custom_url", faviconPath = "favicon_path", folderId = "folder_id", isPinned = "is_pinned", lastOpenedAt = "last_opened_at", sortOrder = "sort_order", title, url, createdAt = "created_at"
     }
 }
@@ -1357,7 +1357,7 @@ public struct Routine: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, colour, name, createdAt = "created_at"
     }
 }
@@ -1389,7 +1389,7 @@ public struct RoutineInstance: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, durationMinutes = "duration_minutes", googleEventId = "google_event_id", routineColour = "routine_colour", routineId = "routine_id", routineName = "routine_name", startAt = "start_at", createdAt = "created_at"
     }
 }
@@ -1419,7 +1419,7 @@ public struct RoutineStep: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, details = "description", durationMinutes = "duration_minutes", name, routineId = "routine_id", sortOrder = "sort_order", createdAt = "created_at"
     }
 }
@@ -1451,7 +1451,7 @@ public struct SessionTask: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, doneAt = "done_at", phase, position, sessionUid = "session_uid", title, url, createdAt = "created_at"
     }
 }
@@ -1485,7 +1485,7 @@ public struct SpaceSnapshot: StudyRow {
         syncedAt = try c.decodeIfPresent(String.self, forKey: .syncedAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, accountId = "account_id", currency, minorUnits = "minor_units", name, spaceExternalId = "space_external_id", spaceType = "space_type", state, syncedAt = "synced_at"
     }
 }
@@ -1511,7 +1511,7 @@ public struct TaskResearchLink: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, perplexityLinkId = "perplexity_link_id", promptId = "prompt_id", taskId = "task_id", createdAt = "created_at"
     }
 }
@@ -1537,7 +1537,7 @@ public struct TaskTimeLog: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, date, minutesSpent = "minutes_spent", taskId = "task_id", createdAt = "created_at"
     }
 }
@@ -1575,7 +1575,7 @@ public struct TimerSegment: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, checkinAcknowledgedAt = "checkin_acknowledged_at", client, endedAt = "ended_at", endedReason = "ended_reason", label, note, sessionGroupId = "session_group_id", startedAt = "started_at", workspaceId = "workspace_id", createdAt = "created_at"
     }
 }
@@ -1619,7 +1619,7 @@ public struct Todo: StudyRow {
         mstodoChecklistItemId = try c.decodeIfPresent(String.self, forKey: .mstodoChecklistItemId)
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, completedAt = "completed_at", dueDate = "due_date", dueTime = "due_time", listId = "list_id", mstodoListId = "mstodo_list_id", mstodoTaskId = "mstodo_task_id", notes, parentId = "parent_id", starred, title, workspaceId = "workspace_id", createdAt = "created_at", mstodoChecklistItemId = "mstodo_checklist_item_id"
     }
 }
@@ -1645,7 +1645,7 @@ public struct TodoList: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, color, name, sortOrder = "sort_order", createdAt = "created_at"
     }
 }
@@ -1671,7 +1671,7 @@ public struct Topic: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, confidence, moduleId = "module_id", name, createdAt = "created_at"
     }
 }
@@ -1707,7 +1707,7 @@ public struct UserSettingsRow: StudyRow {
         workFilter = try c.decodeIfPresent(JSONValue.self, forKey: .workFilter) ?? .null
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case userId = "user_id", calendarView = "calendar_view", hiddenNavItems = "hidden_nav_items", homeLayout = "home_layout", homeLayoutPhone = "home_layout_phone", launcherLinkIds = "launcher_link_ids", updatedAt = "updated_at", weekOneStart = "week_one_start", workFilter = "work_filter"
     }
 }
@@ -1745,7 +1745,7 @@ public struct Workspace: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, archivedAt = "archived_at", collapsedSections = "collapsed_sections", color, folderId = "folder_id", hiddenSections = "hidden_sections", moduleCode = "module_code", subtitle, title, weeklyMinutesTarget = "weekly_minutes_target", createdAt = "created_at"
     }
 }
@@ -1773,7 +1773,7 @@ public struct WorkspaceFolder: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, color, name, parentId = "parent_id", sortOrder = "sort_order", createdAt = "created_at"
     }
 }
@@ -1819,7 +1819,7 @@ public struct WorkspaceLink: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, citation, completedAt = "completed_at", doi, faviconPath = "favicon_path", isReading = "is_reading", kind, metaLabel = "meta_label", position, sessionUid = "session_uid", title, url, week, workspaceId = "workspace_id", createdAt = "created_at"
     }
 }
@@ -1843,7 +1843,7 @@ public struct WorkspaceLinkTodo: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, todoId = "todo_id", workspaceLinkId = "workspace_link_id", createdAt = "created_at"
     }
 }
@@ -1873,7 +1873,7 @@ public struct WorkspaceNote: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, body, footnote, kind, tags, workspaceId = "workspace_id", createdAt = "created_at"
     }
 }
@@ -1901,7 +1901,7 @@ public struct WorkspaceTimeLog: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, day, minutes, note, workspaceId = "workspace_id", createdAt = "created_at"
     }
 }
@@ -1925,7 +1925,7 @@ public struct WorkspaceVisit: StudyRow {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
     }
 
-    public enum CodingKeys: String, CodingKey, CaseIterable {
+    public enum CodingKeys: String, CodingKey, CaseIterable, Sendable {
         case id, startedAt = "started_at", workspaceId = "workspace_id", createdAt = "created_at"
     }
 }

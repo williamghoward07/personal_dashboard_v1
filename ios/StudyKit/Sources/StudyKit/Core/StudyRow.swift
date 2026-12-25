@@ -2,6 +2,8 @@ import Foundation
 
 /// One row of a live Supabase table.
 public protocol StudyRow: Codable, Sendable, Hashable, Identifiable where ID: Sendable {
+    /// Column names, so updates are written as `[.dueDate: ...]`.
+    associatedtype CodingKeys: CodingKey, Hashable, CaseIterable, Sendable
     static var table: String { get }
     /// PostgREST `select`; `*` unless the table holds something the phone should not fetch.
     static var columns: String { get }

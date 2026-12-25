@@ -5,11 +5,11 @@ extension StudyStore {
     public static let todoPushPath = "/api/microsoft/todo/push"
 
     @discardableResult
-    public func addTodo(_ title: String, notes: String? = nil, dueDate: String? = nil, dueTime: String? = nil, listId: String? = nil,
+    public func addTodo(_ title: String, id: String = newID(), notes: String? = nil, dueDate: String? = nil, dueTime: String? = nil, listId: String? = nil,
                         parentId: String? = nil, workspaceId: String? = nil, starred: Bool = false) -> Todo? {
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { return nil }
-        let todo = insert(Todo(dueDate: dueDate, dueTime: dueDate == nil ? nil : dueTime, listId: listId, notes: notes.nonBlank, parentId: parentId,
+        let todo = insert(Todo(id: id, dueDate: dueDate, dueTime: dueDate == nil ? nil : dueTime, listId: listId, notes: notes.nonBlank, parentId: parentId,
                                starred: starred, title: title, workspaceId: workspaceId), summary: "Add “\(title)”")
         push(todo.id, action: "create", title: title)
         return todo
@@ -43,6 +43,15 @@ extension StudyStore {
             return cancelUnsent(id, table: Todo.table)
         }
         enqueue(PendingWrite(summary: "Delete “\(todo.title)”", write: .deleteTodo(id: id), effects: removal(Todo.table, id)))
+    }
+
+    /// Puts back a todo that was just deleted, with its steps, as new to Microsoft To Do.
+    public func restoreTodo(_ todo: Todo, steps: [Todo] = []) {
+        for var row in [todo] + steps {
+            row.mstodoTaskId = nil; row.mstodoListId = nil; row.mstodoChecklistItemId = nil
+            insert(row, summary: "Restore “\(row.title)”")
+            push(row.id, action: "create", title: row.title)
+        }
     }
 
     private func push(_ id: String, action: String, title: String, changes: [String: JSONValue]? = nil) {

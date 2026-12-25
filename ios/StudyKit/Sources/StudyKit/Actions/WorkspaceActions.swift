@@ -27,10 +27,10 @@ extension StudyStore {
 
     /// Adds a source, or with a week or session a reading. Nil when the text isn't a link.
     @discardableResult
-    public func addLink(_ url: String, to workspaceId: String, title: String? = nil, week: Int? = nil, sessionUid: String? = nil) -> WorkspaceLink? {
+    public func addLink(_ url: String, to workspaceId: String, id: String = newID(), title: String? = nil, week: Int? = nil, sessionUid: String? = nil) -> WorkspaceLink? {
         guard let url = LinkLogic.normalize(url) else { return nil }
         let count = rows(WorkspaceLink.self).filter { $0.workspaceId == workspaceId }.count
-        return insert(WorkspaceLink(isReading: sessionUid != nil, kind: WorkspaceLogic.detectLinkKind(url), position: count, sessionUid: sessionUid,
+        return insert(WorkspaceLink(id: id, isReading: sessionUid != nil, kind: WorkspaceLogic.detectLinkKind(url), position: count, sessionUid: sessionUid,
                                     title: title.nonBlank ?? LinkLogic.domainOf(url), url: url, week: week, workspaceId: workspaceId), summary: "Save \(LinkLogic.domainOf(url))")
     }
     public func setLinkDone(_ link: WorkspaceLink, _ done: Bool) { update(WorkspaceLink.self, link.id, [.completedAt: done ? .string(Instant.now()) : .null], summary: "\(done ? "Finish" : "Reopen") “\(link.title)”") }

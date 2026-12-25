@@ -17,10 +17,10 @@ struct TitleDateTests {
         #expect(parse("Formative Essay due 24th November 2026 by 2pm") == d("2026-11-24", "14:00"))
     }
     @Test func weekdayAbbreviationAndMorning() { #expect(parse("Lecture 1 - Mon 5th Oct 2026, 10am, ER201") == d("2026-10-05", "10:00")) }
-    @Test func weekdayCommaColon() { #expect(parse("Monday, 9 November: Borders and Migration (Prof Lauren Martin)") == d("2026-11-09")) }
+    @Test func weekdayCommaColon() { #expect(parse("Monday, 9 November: Borders and Migration (Prof Ada Example)") == d("2026-11-09")) }
     @Test func bracketsAfterWeekLabel() {
-        #expect(parse("BLOCK 1.1, DRB, Week 1 (5 October) - Conservation") == d("2026-10-05"))
-        #expect(parse("BLOCK 1.2, DRB, Week 5 (2 November)") == d("2026-11-02"))
+        #expect(parse("BLOCK 1.1, ABC, Week 1 (5 October) - Conservation") == d("2026-10-05"))
+        #expect(parse("BLOCK 1.2, ABC, Week 5 (2 November)") == d("2026-11-02"))
         #expect(parse("Week 2 (12 October)") == d("2026-10-12"))
     }
     @Test func abbreviationWithStop() { #expect(parse("Reading for 9 Nov.") == d("2026-11-09")) }

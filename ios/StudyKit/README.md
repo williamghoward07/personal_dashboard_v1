@@ -41,4 +41,4 @@ store.setTodoDone(id, true)      // shows at once, queued, sent, and pushed to M
 - Microsoft To Do pushes need migration `20261009010000`, live since 25 December 2026. `pullTodos` returns "held" while a push is failing, because a pull would undo the change.
 - `notes_documents` isn't there, so it has no model.
 
-Tests: `swift test --package-path ios/StudyKit`.
+Tests: `swift test --package-path ios/StudyKit`. Before a build goes to anyone, also run them optimised, as the App Store build is: `swift test --package-path ios/StudyKit -c release -Xswiftc -enable-testing --scratch-path ios/StudyKit/.build/optimised`. On 25 December 2026 a compiler fault emptied every table and crashed the app there, while the ordinary run passed.

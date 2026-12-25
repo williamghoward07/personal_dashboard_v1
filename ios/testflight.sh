@@ -6,6 +6,8 @@ cd "${0:A:h}"
 out=build/testflight; mkdir -p $out
 until mkdir /tmp/ios-ship-build.lock 2>/dev/null; do sleep 2; done
 trap 'rmdir /tmp/ios-ship-build.lock 2>/dev/null' EXIT
+# The tests again, optimised like the build being shipped. A compiler fault once broke only that.
+swift test --package-path StudyKit -c release -Xswiftc -enable-testing --scratch-path StudyKit/.build/optimised --quiet
 number=$(date -u +%Y%m%d%H%M)
 xcodebuild -project StudyCopilot.xcodeproj -scheme StudyCopilot -configuration Release -derivedDataPath build/DerivedData -destination 'generic/platform=iOS' \
   -archivePath $out/StudyCopilot.xcarchive -allowProvisioningUpdates CURRENT_PROJECT_VERSION=$number archive -quiet

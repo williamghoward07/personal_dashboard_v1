@@ -47,3 +47,10 @@ next-env.d.ts
 
 # Local scratch (scripts/bb-eval.ts fixtures)
 tmp/
+
+# iOS app
+.build/
+ios/build/
+ios/DerivedData/
+xcuserdata/
+*.xcuserstate

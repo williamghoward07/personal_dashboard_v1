@@ -1,0 +1,3234 @@
+{
+ "accounts": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "currency": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "external_id": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "is_hidden": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "is_pinned": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "opening_balance_minor_units": {
+   "default": true,
+   "nullable": false,
+   "type": "int8"
+  },
+  "source": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "activity_sessions": {
+  "activity_type": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "distance_km": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "duration_minutes": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "elevation_gain_m": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "external_id": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "notes": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "occurred_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "raw": {
+   "default": false,
+   "nullable": true,
+   "type": "jsonb"
+  },
+  "source": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "ai_usage": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "day": {
+   "default": true,
+   "nullable": false,
+   "type": "date"
+  },
+  "est_cost_usd": {
+   "default": true,
+   "nullable": false,
+   "type": "numeric"
+  },
+  "feature": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "id": {
+   "default": false,
+   "nullable": false,
+   "type": "int8"
+  },
+  "input_tokens": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "model": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "output_tokens": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "tier": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bb_announcements": {
+  "ai_hash": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "bb_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "body_hash": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "body_text": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "course_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "first_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "last_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "posted_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "read_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "removed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "url": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bb_assignments": {
+  "bb_content_id": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "bb_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "course_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "done_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "due_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "first_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "is_formative": {
+   "default": false,
+   "nullable": true,
+   "type": "bool"
+  },
+  "last_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "removed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "status": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "url": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bb_content": {
+  "available_from": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "bb_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "body_hash": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "body_text": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "course_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "first_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "kind": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "last_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "links": {
+   "default": true,
+   "nullable": false,
+   "type": "jsonb"
+  },
+  "parent_bb_id": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "path": {
+   "default": true,
+   "nullable": false,
+   "type": "_text"
+  },
+  "removed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "url": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "week_label": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  }
+ },
+ "bb_content_ai": {
+  "classified_hash": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "content_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "explicit_date": {
+   "default": false,
+   "nullable": true,
+   "type": "date"
+  },
+  "extracted_hash": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "lecture_ordinal": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "model": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "read_with_ai": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "role": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "session_type": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "uni_week": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "updated_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bb_courses": {
+  "bb_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "course_code": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "first_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "last_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "module_code": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "removed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "term": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "url": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "week_offset": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "workspace_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  }
+ },
+ "bb_documents": {
+  "ai_hash": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "bb_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "byte_size": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "content_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "fetched_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "file_name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "mime_type": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "page_count": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "removed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "text": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "text_hash": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "version": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  }
+ },
+ "bb_grades": {
+  "assignment_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "bb_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "course_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "display_grade": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "feedback": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "first_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "last_seen_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "possible": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "released_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "removed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "score": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bb_key_dates": {
+  "ai_due_on": {
+   "default": false,
+   "nullable": true,
+   "type": "date"
+  },
+  "announcement_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "assignment_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "category": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "content_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "course_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "document_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "done_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "due_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "due_on": {
+   "default": false,
+   "nullable": false,
+   "type": "date"
+  },
+  "fingerprint": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "for_session_type": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "for_week": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "model": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "quote": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "status": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "updated_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bb_session_overrides": {
+  "action": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "content_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "session_uid": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bb_sync_runs": {
+  "counts": {
+   "default": true,
+   "nullable": false,
+   "type": "jsonb"
+  },
+  "error": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "finished_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "ok": {
+   "default": false,
+   "nullable": false,
+   "type": "bool"
+  },
+  "started_at": {
+   "default": false,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "trigger": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bible_daily_verses": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "passage_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "sort_order": {
+   "default": false,
+   "nullable": false,
+   "type": "int2"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bible_passage_notes": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "note_text": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "passage_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "session_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bible_passages": {
+  "book": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "book_order": {
+   "default": false,
+   "nullable": false,
+   "type": "int2"
+  },
+  "chapter": {
+   "default": false,
+   "nullable": false,
+   "type": "int2"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "verse_end": {
+   "default": false,
+   "nullable": true,
+   "type": "int2"
+  },
+  "verse_start": {
+   "default": false,
+   "nullable": true,
+   "type": "int2"
+  }
+ },
+ "bible_session_questions": {
+  "answer_text": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "answered_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "position": {
+   "default": false,
+   "nullable": false,
+   "type": "int2"
+  },
+  "question_text": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "session_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bible_studies": {
+  "completed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "description": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "started_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "status": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bible_study_sessions": {
+  "completed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "passage_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "session_number": {
+   "default": false,
+   "nullable": false,
+   "type": "int2"
+  },
+  "started_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "study_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "title": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bible_topic_passages": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "passage_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "reason": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int2"
+  },
+  "topic_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "bible_topics": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "label": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "slug": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int2"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "daily_goal_habit_completions": {
+  "completed_on": {
+   "default": false,
+   "nullable": false,
+   "type": "date"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "habit_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "value": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  }
+ },
+ "daily_goal_habits": {
+  "colour": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "days_of_week": {
+   "default": false,
+   "nullable": true,
+   "type": "_int4"
+  },
+  "description": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "frequency_type": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "icon": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "is_active": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "is_quantifiable": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "target_value": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "unit": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "weekly_target": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "widget": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  }
+ },
+ "education_tasks": {
+  "completed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "due_date": {
+   "default": false,
+   "nullable": true,
+   "type": "date"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "module_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "notes": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "follow_ups": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "done": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "due_date": {
+   "default": false,
+   "nullable": true,
+   "type": "date"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "interaction_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "note": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "person_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "habit_logs": {
+  "completed": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "date": {
+   "default": false,
+   "nullable": false,
+   "type": "date"
+  },
+  "habit_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "value": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  }
+ },
+ "habit_step_checks": {
+  "checked_on": {
+   "default": false,
+   "nullable": false,
+   "type": "date"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "habit_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "step_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "habit_steps": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "habit_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "is_core": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "habits": {
+  "color": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "description": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "frequency_count": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "frequency_type": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "icon": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "is_quantifiable": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "target_value": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "unit": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "instagram_follows": {
+  "category": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "display_name": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "followed_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "handle": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "note": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "person_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "integrations": {
+  "account_email": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "connected_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "encrypted_refresh_token": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "expires_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "last_error": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "last_synced_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "provider": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "scopes": {
+   "default": true,
+   "nullable": false,
+   "type": "_text"
+  },
+  "sync_token": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "vault_secret_name": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  }
+ },
+ "interaction_people": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "interaction_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "person_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "interactions": {
+  "channel": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "occurred_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "place_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "summary": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "lecture_sessions": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "module_code": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "no_readings": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "note": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "notes_done_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "prep_done_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "starts_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "title": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "tracked": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "uid": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "link_folders": {
+  "archived_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "color": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "modules": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "name": {
+   "default": true,
+   "nullable": true,
+   "type": "text"
+  },
+  "onenote_section_id": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "onenote_section_name": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "year_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  }
+ },
+ "people": {
+  "archived": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "birthday": {
+   "default": false,
+   "nullable": true,
+   "type": "date"
+  },
+  "company": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "email": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "full_name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "google_etag": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "google_resource_name": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "google_synced_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "how_we_met": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "job_title": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "linkedin_url": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "notes": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "phone": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "photo_url": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "tags": {
+   "default": true,
+   "nullable": false,
+   "type": "_text"
+  },
+  "updated_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "perplexity_links": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "folder": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "title": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "url": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "places": {
+  "address": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "category": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "latitude": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "longitude": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "notes": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "prompts": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "prompt": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "quick_links": {
+  "archived_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "favicon_custom_url": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "favicon_path": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "folder_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "is_pinned": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "last_opened_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "url": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "routine_instances": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "duration_minutes": {
+   "default": false,
+   "nullable": false,
+   "type": "int4"
+  },
+  "google_event_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "routine_colour": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "routine_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "routine_name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "start_at": {
+   "default": false,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "routine_items": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "description": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "duration_minutes": {
+   "default": false,
+   "nullable": false,
+   "type": "int4"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "routine_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "routines": {
+  "colour": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "rugby_sessions": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "date": {
+   "default": true,
+   "nullable": false,
+   "type": "date"
+  },
+  "duration_minutes": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "notes": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "session_tasks": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "done_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "phase": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "position": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "session_uid": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "url": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "starling_hidden_spaces": {
+  "account_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "space_external_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "starling_space_snapshots": {
+  "account_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "currency": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "minor_units": {
+   "default": false,
+   "nullable": false,
+   "type": "int8"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "space_external_id": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "space_type": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "state": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "synced_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "task_research_links": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "perplexity_link_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "prompt_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "task_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "tasks": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "credit_weight": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  },
+  "description": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "due_date": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "grade": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "module_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "notes": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "status": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "title": {
+   "default": true,
+   "nullable": true,
+   "type": "text"
+  },
+  "type": {
+   "default": true,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "time_entries": {
+  "day": {
+   "default": false,
+   "nullable": true,
+   "type": "date"
+  },
+  "ended_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "is_running": {
+   "default": false,
+   "nullable": true,
+   "type": "bool"
+  },
+  "label": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "note": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "seconds": {
+   "default": false,
+   "nullable": true,
+   "type": "int8"
+  },
+  "session_group_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "source": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "started_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "workspace_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  }
+ },
+ "time_logs": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "date": {
+   "default": true,
+   "nullable": false,
+   "type": "date"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "minutes_spent": {
+   "default": false,
+   "nullable": false,
+   "type": "int4"
+  },
+  "task_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "time_sessions": {
+  "checkin_acknowledged_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "client": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "ended_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "ended_reason": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "label": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "note": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "session_group_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "started_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "workspace_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "todo_lists": {
+  "color": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "todos": {
+  "caldav_uid": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "completed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "due_date": {
+   "default": false,
+   "nullable": true,
+   "type": "date"
+  },
+  "due_time": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "list_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "mstodo_list_id": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "mstodo_task_id": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "notes": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "parent_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "starred": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "workspace_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  }
+ },
+ "topics": {
+  "confidence": {
+   "default": false,
+   "nullable": true,
+   "type": "int2"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "module_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "name": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "transactions": {
+  "account_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "account_label": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "amount": {
+   "default": false,
+   "nullable": true,
+   "type": "numeric"
+  },
+  "amount_minor_units": {
+   "default": false,
+   "nullable": true,
+   "type": "int8"
+  },
+  "category": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "date": {
+   "default": true,
+   "nullable": false,
+   "type": "date"
+  },
+  "description": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "external_id": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "merchant_name": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "raw": {
+   "default": false,
+   "nullable": true,
+   "type": "jsonb"
+  },
+  "source": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "type": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "user_settings": {
+  "calendar_view": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "hidden_nav_items": {
+   "default": true,
+   "nullable": false,
+   "type": "_text"
+  },
+  "home_layout": {
+   "default": true,
+   "nullable": false,
+   "type": "jsonb"
+  },
+  "home_layout_phone": {
+   "default": false,
+   "nullable": true,
+   "type": "jsonb"
+  },
+  "launcher_link_ids": {
+   "default": true,
+   "nullable": false,
+   "type": "_uuid"
+  },
+  "updated_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "week_one_start": {
+   "default": false,
+   "nullable": true,
+   "type": "date"
+  },
+  "work_filter": {
+   "default": true,
+   "nullable": false,
+   "type": "jsonb"
+  }
+ },
+ "workspace_folders": {
+  "color": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "name": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "parent_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "sort_order": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "workspace_link_todos": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "todo_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "workspace_link_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "workspace_links": {
+  "citation": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "completed_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "doi": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "favicon_path": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "is_reading": {
+   "default": true,
+   "nullable": false,
+   "type": "bool"
+  },
+  "kind": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "meta_label": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "position": {
+   "default": true,
+   "nullable": false,
+   "type": "int4"
+  },
+  "session_uid": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "url": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "week": {
+   "default": false,
+   "nullable": true,
+   "type": "int2"
+  },
+  "workspace_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "workspace_notes": {
+  "body": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "footnote": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "kind": {
+   "default": true,
+   "nullable": false,
+   "type": "text"
+  },
+  "tags": {
+   "default": true,
+   "nullable": false,
+   "type": "_text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "workspace_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "workspace_sessions": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "started_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "workspace_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "workspace_time_logs": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "day": {
+   "default": false,
+   "nullable": false,
+   "type": "date"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "minutes": {
+   "default": false,
+   "nullable": false,
+   "type": "int4"
+  },
+  "note": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "workspace_id": {
+   "default": false,
+   "nullable": false,
+   "type": "uuid"
+  }
+ },
+ "workspaces": {
+  "archived_at": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "collapsed_sections": {
+   "default": true,
+   "nullable": false,
+   "type": "_text"
+  },
+  "color": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "folder_id": {
+   "default": false,
+   "nullable": true,
+   "type": "uuid"
+  },
+  "hidden_sections": {
+   "default": true,
+   "nullable": false,
+   "type": "_text"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "module_code": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "subtitle": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "title": {
+   "default": false,
+   "nullable": false,
+   "type": "text"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "weekly_minutes_target": {
+   "default": false,
+   "nullable": true,
+   "type": "int4"
+  }
+ },
+ "years": {
+  "created_at": {
+   "default": true,
+   "nullable": false,
+   "type": "timestamptz"
+  },
+  "id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  },
+  "name": {
+   "default": false,
+   "nullable": true,
+   "type": "text"
+  },
+  "start_date": {
+   "default": false,
+   "nullable": true,
+   "type": "timestamptz"
+  },
+  "user_id": {
+   "default": true,
+   "nullable": false,
+   "type": "uuid"
+  }
+ }
+}

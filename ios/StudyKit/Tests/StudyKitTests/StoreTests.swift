@@ -214,6 +214,22 @@ struct LiveRemoteTests {
         #expect(http.requests[0].value(forHTTPHeaderField: "Cookie") == nil)
     }
 
+    /// What an app does right after signing in. It failed, and then crashed, only when optimised: run it with `swift test -c release`.
+    @MainActor @Test func aRefreshFillsEveryTableAndTheSiteAnswersAfterIt() async throws {
+        let (r, _) = remote { request in
+            let url = request.url!
+            return (200, url.host() == "dashboard.example" ? #"{"days":[]}"# : #"[{"id":"\#(url.lastPathComponent)-1","title":"Invented"}]"#, [:])
+        }
+        let store = StudyStore(remote: r, storageDirectory: nil)
+        for _ in 0..<3 {
+            await store.refresh()
+            let empty = allStudyRowTypes.filter { store.count($0) == 0 }.map { $0.table }
+            #expect(empty == [UserSettingsRow.table])   // its key is user_id, which these rows don't have
+            try await store.refreshTimetable()
+        }
+        #expect(store.reply("timetable") != nil)
+    }
+
     @Test func aLoginRedirectMeansTheSiteRefusedTheSession() async {
         let (r, http) = remote { $0.url!.path().contains("token") ? (200, tokenReply, [:]) : (307, "", ["Location": "/login"]) }
         await #expect(throws: StudyError.siteRejectedSession) { _ = try await r.site(SiteRequest(.get, "/api/timetable")) }

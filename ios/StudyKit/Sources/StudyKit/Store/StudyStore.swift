@@ -75,7 +75,12 @@ public final class StudyStore {
             func next() {
                 guard let t = queue.popFirst() else { return }
                 group.addTask {
-                    do { return (t.table, .success(try await remote.rows(table: t.table, columns: t.columns, orderedBy: t.key))) }
+                    // Keep `rows` on its own line. With the `await` inside the returned tuple, Swift 6.4.2 loses the table's name in optimised
+                    // builds: every table came back empty and the app crashed soon after signing in. Only a Release build shows it.
+                    do {
+                        let rows = try await remote.rows(table: t.table, columns: t.columns, orderedBy: t.key)
+                        return (t.table, .success(rows))
+                    }
                     catch { return (t.table, .failure(error)) }
                 }
             }

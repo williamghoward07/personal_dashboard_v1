@@ -143,7 +143,7 @@ struct HabitEditor: View {
                 Section("Amount") {
                     Toggle("Count an amount", isOn: $habit.isQuantifiable)
                     if habit.isQuantifiable {
-                        TextField("Target", value: $habit.targetValue, format: .number).keyboardType(.decimalPad)
+                        LabeledContent("Target") { TextField("Not set", value: $habit.targetValue, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing).accessibilityLabel("Target") }
                         TextField("Unit, such as pages", text: Binding { habit.unit ?? "" } set: { habit.unit = $0 })
                     }
                 }

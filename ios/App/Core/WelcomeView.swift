@@ -41,7 +41,7 @@ struct SignInButton: View {
                     catch StudyError.signInCancelled {} catch { problem = error.localizedDescription }
                 }
             } label: {
-                HStack { if busy { ProgressView().tint(.white) }; Text(busy ? "Waiting for Google…" : "Sign in with Google") }.frame(maxWidth: .infinity, minHeight: 28)
+                HStack { if busy { ProgressView().tint(.white) }; Text(busy ? "Waiting for Google…" : "Sign in with Google") }.foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 28)
             }
             .buttonStyle(.borderedProminent).tint(Theme.fill).controlSize(.large).disabled(busy)
             if let problem { Label(problem, systemImage: "exclamationmark.triangle").font(.subheadline).foregroundStyle(Theme.danger) }

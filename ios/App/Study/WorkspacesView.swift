@@ -164,7 +164,7 @@ private struct WorkspaceEditor: View {
                     ForEach(WorkspaceLogic.accents, id: \.self) { Text($0.capitalized).tag(String?.some($0)) }
                 }
                 Section { TextField("Module code", text: Binding { workspace.moduleCode ?? "" } set: { workspace.moduleCode = $0.isEmpty ? nil : $0.uppercased() }).textInputAutocapitalization(.characters).autocorrectionDisabled() } footer: { Text("With a module code, readings you add to that module's sessions are kept here.") }
-                Section { TextField("Minutes a week", value: $workspace.weeklyMinutesTarget, format: .number).keyboardType(.numberPad) } header: { Text("Weekly target") }
+                Section { LabeledContent("Minutes a week") { TextField("Not set", value: $workspace.weeklyMinutesTarget, format: .number).keyboardType(.numberPad).multilineTextAlignment(.trailing).accessibilityLabel("Minutes a week") } } header: { Text("Weekly target") }
             }
             .navigationTitle("Edit workspace").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { save() }.disabled(workspace.title.trimmingCharacters(in: .whitespaces).isEmpty) } }

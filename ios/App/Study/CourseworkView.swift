@@ -114,8 +114,8 @@ struct CourseworkEditor: View {
                 Picker("Module", selection: $task.moduleId) { Text("None").tag(String?.none); ForEach(model.store.rows(EducationModule.self).sorted { ($0.name ?? "") < ($1.name ?? "") }) { Text($0.name ?? "Module").tag(String?.some($0.id)) } }
                 Toggle("Has a due date", isOn: Binding { task.dueDate != nil } set: { task.dueDate = $0 ? LondonDay.key() : nil })
                 if task.dueDate != nil { DatePicker("Due", selection: Binding { task.dueDate.flatMap(LondonDay.start) ?? Date() } set: { task.dueDate = LondonDay.key($0) }, displayedComponents: .date).environment(\.timeZone, LondonDay.zone) }
-                TextField("Worth (%)", value: $task.creditWeight, format: .number).keyboardType(.numberPad)
-                TextField("Grade", text: Binding { task.grade ?? "" } set: { task.grade = $0.isEmpty ? nil : $0 })
+                LabeledContent("Worth (%)") { TextField("Not set", value: $task.creditWeight, format: .number).keyboardType(.numberPad).multilineTextAlignment(.trailing).accessibilityLabel("Worth, percent") }
+                LabeledContent("Grade") { TextField("Not set", text: Binding { task.grade ?? "" } set: { task.grade = $0.isEmpty ? nil : $0 }).multilineTextAlignment(.trailing).accessibilityLabel("Grade") }
                 TextField("Description", text: Binding { task.details ?? "" } set: { task.details = $0.isEmpty ? nil : $0 }, axis: .vertical)
                 TextField("Notes", text: Binding { task.notes ?? "" } set: { task.notes = $0.isEmpty ? nil : $0 }, axis: .vertical)
             }

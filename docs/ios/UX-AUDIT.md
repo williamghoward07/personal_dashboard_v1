@@ -113,4 +113,20 @@ Rules for every screen: 44-point targets; Dynamic Type to the largest size; colo
 
 ## 7. Second pass, on the real screens
 
-To be filled in once the screens exist.
+Done on 25 Dec 2026 in Demo mode, on an iPhone 17e and an iPhone 18 Pro Max. All the main screens and most detail screens were looked at in light mode on the 17e. Dark mode at large accessibility text was checked on nine screens. The main sheets and forms and the welcome screen were drawn in light mode on the 18 Pro Max, and the welcome screen and coursework form in dark mode too. The small one- and two-field sheets were not looked at one by one.
+
+| Found | Fixed |
+|---|---|
+| "Sign in with Google" was dark text on a dark button, so it couldn't be read | White text, checked in light and dark |
+| Numbers in the coursework, habit and workspace forms had no label once filled in | Each number has its label beside it |
+| Capture and each screen's own Add were both a "+" | Capture is now a pencil; "+" always means "add to this screen" |
+| Buttons and links were the colour of plain text, so "Start timer" or "Delete" didn't look tappable | Actions are green and deletes red |
+| Two status tags on one line could clip the second ("Follow-up to do") | Tags wrap and are never cut off |
+| At the largest text sizes tags overlapped in the calendar, and ticks and Capture outgrew their circles | The icon gives way to the words, and controls keep their size |
+| Today said "Nothing is due" before anything had loaded | It says it's loading |
+| "Sort" took a note out of the inbox before it was saved anywhere | The note stays until it's filed |
+| The Sync screen could say "Everything is up to date" when a sync had failed | It names the problem |
+| The habit grid showed "done" and "partly done" by shade alone | Different marks, and VoiceOver reads this week day by day |
+| Module workspaces repeated the module code and didn't show their sessions | One code, with the next two sessions at the top |
+
+Left as they are: in dark mode the cards are darker than the page, which is the system's own grouped-list look rather than DESIGN.md's lighter card.

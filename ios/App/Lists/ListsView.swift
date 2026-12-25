@@ -116,7 +116,7 @@ struct InboxView: View {
                     Button("Todo", systemImage: "checkmark.circle") { model.store.addTodo(note.text, id: note.id, notes: note.url); model.removeFromInbox(note); model.say("Moved to Todos") }.tint(Theme.accent)
                 }
             }
-            if !model.inbox.isEmpty { Text("Kept on this phone only until sorted.").font(.footnote).foregroundStyle(Theme.secondary).listRowBackground(Color.clear) }
+            if !model.inbox.isEmpty { Section { Text("Kept on this phone only until sorted.").font(.footnote).foregroundStyle(Theme.secondary).listRowBackground(Color.clear) } }
         }
         .studyList().syncsOnPull(model)
     }

@@ -38,7 +38,7 @@ store.setTodoDone(id, true)      // shows at once, queued, sent, and pushed to M
 ## Known differences on the live database
 
 - `follow_ups` has `done`; the website's code writes `completed_at`, which isn't there. Use `setFollowUpDone` and `PeopleLogic.isDone`.
-- Microsoft To Do pushes fail on the live site for want of a migration (`20261009010000`). `pullTodos` returns "held" while a push is failing, because a pull would undo the change.
+- Microsoft To Do pushes need migration `20261009010000`, live since 25 December 2026. `pullTodos` returns "held" while a push is failing, because a pull would undo the change.
 - `notes_documents` isn't there, so it has no model.
 
 Tests: `swift test --package-path ios/StudyKit`.

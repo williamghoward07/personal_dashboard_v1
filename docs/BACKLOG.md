@@ -3,10 +3,6 @@
 Moved out of `CLAUDE.md` on 2026-10-01.
 
 ## Bugs (bounded, fix first)
-- **Microsoft To Do sync is broken on the live site** (found 25 Dec 2026):
-  pushes read `todos.mstodo_checklist_item_id`, which the live database
-  doesn't have, so they fail, and the next pull undoes ticks on linked todos.
-  Apply `20261009010000_todos_mstodo_steps.sql`.
 - Follow-ups can't be ticked on the website: it writes `completed_at`, but the
   live `follow_ups` table still has `done`. The iPhone app handles both.
 - Money: hidden accounts are not actually hidden — the toggle saves

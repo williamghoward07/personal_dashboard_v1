@@ -8,6 +8,6 @@ xcrun simctl ui "$device" content_size ${SIZE:-large}
 xcrun simctl install "$device" build/DerivedData/Build/Products/Debug-iphonesimulator/StudyCopilot.app
 for route in "$@"; do
   xcrun simctl launch --terminate-running-process "$device" com.williamghoward07.studycopilot -demo -open "$route" >/dev/null
-  sleep 3
+  sleep ${WAIT:-2}
   xcrun simctl io "$device" screenshot "$out/${route//\//-}-${STYLE:-light}${SIZE:+-$SIZE}.png" >/dev/null 2>&1
 done

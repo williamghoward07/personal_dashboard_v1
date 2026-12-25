@@ -77,7 +77,7 @@ struct WorkspaceRow: View {
         let store = model.store, open = store.rows(Todo.self).count { $0.workspaceId == workspace.id && $0.completedAt == nil }
         NavigationLink(value: Route.workspace(workspace.id)) {
             Label {
-                RowText(workspace.title, [workspace.moduleCode, open == 0 ? nil : "\(open) to do", workspace.subtitle].compactMap { $0 }.joined(separator: " · "))
+                RowText(workspace.title, [workspace.moduleCode, open == 0 ? nil : "\(open) to do", workspace.subtitle == workspace.moduleCode ? nil : workspace.subtitle].compactMap { $0 }.joined(separator: " · "))
             } icon: { Image(systemName: workspace.moduleCode == nil ? "doc.text" : "graduationcap").foregroundStyle(Theme.named(WorkspaceLogic.resolveAccent(workspace, folders: store.rows(WorkspaceFolder.self)))) }
         }
         .swipeActions { Button(workspace.archivedAt == nil ? "Archive" : "Restore", systemImage: "archivebox") { archive() }.tint(Theme.warning) }
@@ -107,6 +107,10 @@ struct WorkspaceDetail: View {
                     if let subtitle = w.subtitle, !subtitle.isEmpty { Text(subtitle).foregroundStyle(Theme.secondary) }
                     if w.archivedAt != nil { HStack { Label("Archived", systemImage: "archivebox"); Spacer(); Button("Restore") { store.setWorkspaceArchived(w, false) } } }
                     TimerRow(workspaceId: id)
+                }
+                if let code = w.moduleCode {
+                    let next = SessionLogic.splitByTime(store.sessions(), now: Date()).upcoming.filter { $0.moduleCode == code }.prefix(2)
+                    if !next.isEmpty { Section("Next sessions") { ForEach(next, id: \.uid) { SessionRow(session: $0) } } }
                 }
                 Section {
                     Picker("Show", selection: $page) { ForEach(Page.allCases, id: \.self) { Text($0.rawValue) } }

@@ -36,11 +36,11 @@ struct TodayView: View {
                     }
                     ForEach(plan.followUps) { FollowUpRow(followUp: $0) }
                 }
-            } else { Section("Due") { Text("Nothing is due today.").foregroundStyle(Theme.secondary) } }
+            } else { Section("Due") { Text(store.lastSynced == nil ? "Loading…" : "Nothing is due today.").foregroundStyle(Theme.secondary) } }
             let habits = plan.habits.filter { steps($0.habit).isEmpty || HabitLogic.isPastCutoff(now) }
             if !habits.isEmpty { Section("Habits") { ForEach(habits) { HabitRow(schedule: $0, day: today) } } }
             Section(plan.agendaDay == today ? "Rest of today" : "Tomorrow") {
-                if store.calendarEvents(AppModel.agendaRange()) == nil { Text("Your calendar hasn't loaded yet, so this may be incomplete.").font(.subheadline).foregroundStyle(Theme.warning) }
+                if store.calendarEvents(AppModel.agendaRange()) == nil { Text(model.siteProblem == nil ? "Loading your calendar…" : "Your calendar hasn't loaded yet, so this may be incomplete.").font(.subheadline).foregroundStyle(Theme.warning) }
                 else if plan.agenda.isEmpty { Text("Nothing planned.").foregroundStyle(Theme.secondary) }
                 ForEach(plan.agenda) { AgendaRow(item: $0) }
             }

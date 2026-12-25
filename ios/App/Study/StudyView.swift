@@ -169,7 +169,7 @@ struct SessionsView: View {
             ForEach(days.keys.sorted { past ? $0 > $1 : $0 < $1 }, id: \.self) { day in
                 Section(DayName.text(day)) { ForEach(days[day] ?? []) { SessionRow(session: $0) } }
             }
-            Age("Timetable", store.timetableFetchedAt).listRowBackground(Color.clear)
+            Section { Age("Timetable", store.timetableFetchedAt).listRowBackground(Color.clear) }
         }
         .studyList().syncsOnPull(model).navigationTitle("Sessions").navigationBarTitleDisplayMode(.inline)
     }
@@ -229,7 +229,7 @@ struct AnnouncementsView: View {
                     }
                 }
             }
-            BlackboardAge().listRowBackground(Color.clear)
+            Section { BlackboardAge().listRowBackground(Color.clear) }
         }
         .studyList().syncsOnPull(model).navigationTitle("Announcements").navigationBarTitleDisplayMode(.inline)
         .toolbar { if all.contains(where: { $0.readAt == nil }) { Button("Read all") { all.forEach { store.markAnnouncementRead($0.id) } } } }

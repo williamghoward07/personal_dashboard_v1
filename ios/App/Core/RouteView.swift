@@ -20,6 +20,9 @@ struct RouteView: View {
         case .coursework: CourseworkView()
         case .courseworkTask(let id): CourseworkDetail(id: id)
         case .module(let id): ModuleDetail(id: id)
+        case .workspaces: WorkspacesView()
+        case .folder(let id): WorkspacesView(folderId: id)
+        case .workspace(let id): WorkspaceDetail(id: id)
         default: Text("Coming soon")
         }
     }

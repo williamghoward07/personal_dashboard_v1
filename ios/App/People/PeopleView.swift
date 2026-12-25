@@ -155,7 +155,7 @@ struct PersonEditor: View {
     private func fill() async throws {
         let result = try await model.store.extractPerson(note)
         if let p = result.person { person.fill(from: p); tags = person.tags.joined(separator: ", ") }
-        if person.fullName.isEmpty { person.fullName = result.personMatch?.fullName ?? "" }
+        if person.fullName.isEmpty { person.fullName = model.store.row(Person.self, result.personMatch?.id)?.fullName ?? "" }
         found = model.store.row(Person.self, result.personMatch?.id)
     }
     private func merge(into other: Person) { let typed = person; person = other; person.fill(from: .init(email: typed.email, phone: typed.phone, company: typed.company, jobTitle: typed.jobTitle, howWeMet: typed.howWeMet, notes: typed.notes, tags: typed.tags)); tags = person.tags.joined(separator: ", "); found = nil }
@@ -254,6 +254,6 @@ struct PersonDraftSheet: View {
                                people: match.map { [$0.id] } ?? [], followUp: talk.followUp ?? "") { onSaved(draft.id) }
         } else { PersonEditor(person: filled(d.kind == .updatePerson ? match : nil, d)) { onSaved(draft.id) } }
     }
-    private func filled(_ match: Person?, _ d: CaptureDraft) -> Person { var p = match ?? Person(fullName: d.personMatch?.fullName ?? ""); if let found = d.person { p.fill(from: found) }; return p }
+    private func filled(_ match: Person?, _ d: CaptureDraft) -> Person { var p = match ?? Person(fullName: ""); if let found = d.person { p.fill(from: found) }; return p }
     private func when(_ value: String?) -> String { guard let value else { return Instant.now() }; return Instant.parse(value) != nil ? value : LondonDay.date(value, "12:00").map(Instant.string) ?? Instant.now() }
 }

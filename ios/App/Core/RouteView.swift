@@ -28,8 +28,16 @@ struct RouteView: View {
         case .conversation(let id): ConversationDetail(id: id)
         case .places: PlacesView()
         case .follows: FollowsView()
-        default: Text("Coming soon")
+        case .money: MoneyView()
+        case .bible: BibleView()
+        case .bibleSession(let id): BibleSessionView(id: id)
+        case .bibleHistory: BibleHistory()
+        case .passages: PassagesView()
+        case .passage(let id): PassageView(id: id)
+        case .research: ResearchView()
+        case .apps: AppsView()
+        case .aiUsage: AiUsageView()
+        case .settings: SettingsView()
         }
     }
 }
-struct MoreView: View { var body: some View { List { NavigationLink("Sync", value: Route.sync) }.studyList() } }

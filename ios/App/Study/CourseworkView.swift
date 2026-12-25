@@ -41,6 +41,7 @@ struct CourseworkView: View {
 }
 
 struct CourseworkRow: View {
+    @Environment(AppModel.self) private var model
     let task: CourseworkTask
     var body: some View {
         let done = ["Done", "Submitted"].contains(task.status)
@@ -51,6 +52,7 @@ struct CourseworkRow: View {
                     if let due = TodoLogic.formatDue(dueDate: task.dueDate, dueTime: nil, completedAt: done ? "" : nil, todayKey: LondonDay.key()) { Tag(due.label, "clock", due.overdue ? Theme.danger : Theme.secondary) }
                     if let status = task.status { Tag(status, done ? "checkmark" : nil, done ? Theme.named("mint") : Theme.secondary) }
                     if let weight = task.creditWeight { Tag("\(weight)%") }
+                    if !done, let risk = EducationLogic.taskRisk(task, minutesLogged: EducationLogic.minutesByTask(model.store.rows(TaskTimeLog.self))[task.id] ?? 0, today: LondonDay.key()), risk.riskLevel != .low { Tag("At risk: \(risk.minutesLogged) min done", "exclamationmark.circle", Theme.warning) }
                 }
             }
         }

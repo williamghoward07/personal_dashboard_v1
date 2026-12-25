@@ -85,7 +85,7 @@ Every feature is one tap (a tab) or two (a tab and a row) from anywhere.
 | Bible: active study, sessions, questions, passages, topics | Keep | Opens on the current session. References only; tapping one opens a Bible site |
 | Bible study import from an AI reply | Keep | Copy the prompt, paste the reply, check it, import |
 | Research prompts, Perplexity links | Keep | Copy with one tap, search, save |
-| gstack command bank | Web only | Commands for a terminal; not on the main branch when this was written |
+| gstack command bank | Web only | A reference for commands typed at a computer |
 | App Library, launcher | Reshape | Searchable grid by folder. Sorting and folder colours stay on the web |
 | AI usage | Keep | More → AI usage |
 | Settings: hidden tabs, theme | Reshape | Follows the phone's light or dark setting. Hidden web tabs don't affect the phone |

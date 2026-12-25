@@ -184,3 +184,7 @@ import Testing
         store.addEducationTask("Read chapter 2"); await settle()
     }
 }
+
+@Test func theCommandBankLoads() {
+    #expect(GstackBank.shared.commands.count == 70 && GstackBank.shared.packs.count == 9)
+}

@@ -17,6 +17,8 @@ public final class StudyStore {
     public private(set) var refused: [PendingWrite] = []
     /// The last thing a mirror like Microsoft To Do refused. The change itself is saved.
     public var mirrorWarning: String?
+    /// Goes up when this app changes the Google calendar, so screens know to fetch again.
+    public internal(set) var calendarVersion = 0
 
     @ObservationIgnored public let remote: any StudyRemote
     @ObservationIgnored private let files: CacheFiles
@@ -45,6 +47,7 @@ public final class StudyStore {
     /// Every row of a table, in no particular order: sort for display.
     public func rows<T: StudyRow>(_ type: T.Type) -> [T] { (boxes[T.table] as? TableBox<T>)?.rows ?? [] }
     public func row<T: StudyRow>(_ type: T.Type, _ id: String?) -> T? { id.flatMap { id in rows(type).first { $0.rowID == id } } }
+    public func count(_ type: any StudyRow.Type) -> Int { boxes[type.table]?.raw.count ?? 0 }
     /// Whether the live table has this column. Some migrations aren't applied, so ask before writing one that may be missing.
     func has(_ column: String, in table: String) -> Bool { boxes[table]?.raw.values.first?.object?.keys.contains(column) ?? false }
 
@@ -167,10 +170,24 @@ public final class StudyStore {
                              effects: [.patch(table: T.table, id: id, fields: named)]))
     }
 
-    /// Deletes a row. `cascade` lists rows the database removes with it, so they go from the screen too.
-    public func delete<T: StudyRow>(_ type: T.Type, _ id: String, cascade: [LocalEffect] = [], summary: String) {
-        enqueue(PendingWrite(summary: summary, write: .delete(table: T.table, match: [T.primaryKey: id]),
-                             effects: [.remove(table: T.table, id: id)] + cascade))
+    /// Deletes a row, and here everything the database deletes or clears with it.
+    public func delete<T: StudyRow>(_ type: T.Type, _ id: String, summary: String) {
+        enqueue(PendingWrite(summary: summary, write: .delete(table: T.table, match: [T.primaryKey: id]), effects: removal(T.table, id)))
+    }
+
+    func removal(_ table: String, _ id: String) -> [LocalEffect] {
+        [.remove(table: table, id: id)] + (Relations.children[table] ?? []).flatMap { child in
+            (boxes[child.table]?.raw ?? [:]).filter { $0.value[child.column] == .string(id) && $0.key != id }.flatMap { row in
+                child.cascades ? removal(child.table, row.key) : [.patch(table: child.table, id: row.key, fields: [child.column: .null])]
+            }
+        }
+    }
+
+    /// Drops a row that only exists here, with every queued change to it.
+    func cancelUnsent(_ id: String, table: String) {
+        for effect in removal(table, id) { boxes[effect.table]?.apply(effect) }
+        pending.removeAll { $0.effects.contains { $0.id == id } || Self.subject(of: $0.write).contains(id) }
+        files.write(pending, "pending"); saveTable(table)
     }
 
     // MARK: Sending

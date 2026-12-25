@@ -23,10 +23,13 @@ struct RouteView: View {
         case .workspaces: WorkspacesView()
         case .folder(let id): WorkspacesView(folderId: id)
         case .workspace(let id): WorkspaceDetail(id: id)
+        case .people: PeopleView()
+        case .person(let id): PersonDetail(id: id)
+        case .conversation(let id): ConversationDetail(id: id)
+        case .places: PlacesView()
+        case .follows: FollowsView()
         default: Text("Coming soon")
         }
     }
 }
-struct CalendarView: View { var body: some View { Text("Calendar") } }
 struct MoreView: View { var body: some View { List { NavigationLink("Sync", value: Route.sync) }.studyList() } }
-struct PersonDraftSheet: View { let draft: PersonDraft; let onSaved: (String) -> Void; var body: some View { Text("Person") } }

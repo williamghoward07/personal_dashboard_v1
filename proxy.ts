@@ -8,7 +8,9 @@ import { type NextRequest, NextResponse } from 'next/server'
 // /api/cron is called by Vercel with CRON_SECRET; each route checks it.
 // /api/blackboard is called by the Chrome extension with its own bearer
 // token and no session (lib/blackboard/auth.ts).
-const PUBLIC_PATHS = ['/login', '/auth', '/api/alexa', '/api/timer', '/api/cron', '/api/blackboard']
+// /api/muesli is called by the Muesli server with its own bearer token and no
+// session; every route checks the token itself (lib/muesli/auth.ts).
+const PUBLIC_PATHS = ['/login', '/auth', '/api/alexa', '/api/timer', '/api/cron', '/api/blackboard', '/api/muesli']
 
 function isPublicPath(pathname: string) {
   return PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))

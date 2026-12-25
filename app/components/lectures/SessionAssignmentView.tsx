@@ -3,7 +3,7 @@
 import LoadingSkeleton from '@/app/components/LoadingSkeleton'
 import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, ListChecks, Lock, NotebookPen, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, ListChecks, Lock, Mic, NotebookPen, Sparkles } from 'lucide-react'
 import { ModuleGlassCard } from '@/components/ui/module-glass-card'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { looksLikeUrl } from '@/lib/utils/url'
@@ -11,6 +11,7 @@ import { usePageTitle } from '@/lib/page-title'
 import { useTimetable } from '@/lib/lectures/use-timetable'
 import { useSessionPrep } from '@/lib/lectures/use-session-prep'
 import { useSessionTasks } from '@/lib/lectures/use-session-tasks'
+import { useSessionMuesliNotes } from '@/lib/muesli/use-session-notes'
 import type { SessionTask, WorkspaceLink } from '@/lib/types'
 import {
   POST_LABEL,
@@ -76,6 +77,43 @@ function StatusLine({ label, children }: { label: string; children: ReactNode })
 }
 
 const ratio = (items: { done: boolean }[]) => `${items.filter((i) => i.done).length}/${items.length}`
+
+/**
+ * Lecture notes published by Muesli, read-only; they never change prep or
+ * follow-up. Hidden when there are none. Model output from a transcript, so
+ * it is shown as plain text and never parsed as Markdown or HTML.
+ */
+function MuesliSection({ sessionUid }: { sessionUid: string }) {
+  const { notes, error } = useSessionMuesliNotes(sessionUid)
+  if (notes.length === 0 && !error) return null
+
+  return (
+    <Section icon={<Mic className="h-4 w-4 text-academic-orange" strokeWidth={1.75} />} title="From Muesli">
+      {error && (
+        <p role="alert" className="text-xs text-error">
+          Couldn’t load Muesli notes: {error}
+        </p>
+      )}
+      {notes.map((note) => (
+        <article key={note.id} className="flex flex-col gap-1.5">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="min-w-0 break-words text-sm font-semibold text-on-surface">{note.title}</h3>
+            <span className="shrink-0 text-[11px] text-on-surface-variant">Updated {formatSessionDay(note.updated_at)}</span>
+          </div>
+          {/* Focusable so long notes can be scrolled from the keyboard. */}
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label={`Muesli notes: ${note.title}`}
+            className="max-h-96 overflow-y-auto whitespace-pre-wrap break-words rounded-lg border border-outline-variant bg-surface-container-high px-3 py-2 text-sm text-on-surface focus:outline-none focus-visible:ring-1 focus-visible:ring-outline"
+          >
+            {note.notes_markdown}
+          </div>
+        </article>
+      ))}
+    </Section>
+  )
+}
 
 /** The loaded view: one session's notes, readings and tasks, handed in from the top right. */
 function AssignmentBody({ session }: { session: SessionWithPrep }) {
@@ -277,6 +315,8 @@ function AssignmentBody({ session }: { session: SessionWithPrep }) {
               </label>
             </Section>
           )}
+
+          <MuesliSection sessionUid={session.uid} />
         </div>
 
         <aside className="flex flex-col gap-4">

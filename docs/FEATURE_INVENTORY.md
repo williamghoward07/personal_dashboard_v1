@@ -92,6 +92,12 @@ Status legend: ✅ works · ⚠️ works but rough · 🐛 known bug · 🚧 hal
   is 2FA-locked, so links are never fetched). A "From Blackboard" section
   suggests matched slides, readings, recordings and announcements: Pin makes
   an item a tracked reading, Not relevant hides it (restorable).
+- 🚧 "From Muesli" on the session page: lecture notes the Muesli recorder
+  publishes to `/api/muesli/*` (bearer token), shown read-only as plain text,
+  newest first; they never change prep or follow-up. Hidden when there are
+  none. Not live until migration `20261209000000` is run and
+  `MUESLI_API_TOKEN` / `MUESLI_OWNER_USER_ID` are set. Timetable sessions
+  only.
 - ✅ Prep only turns green when marked as done, even with every reading
   ticked. Follow-up (concepts to review, "done — nothing left to follow
   up") only appears once handed in, and has no due date.

@@ -113,7 +113,9 @@ Rules for every screen: 44-point targets; Dynamic Type to the largest size; colo
 
 ## 7. Second pass, on the real screens
 
-Done on 25 Dec 2026 in Demo mode, on an iPhone 17e and an iPhone 18 Pro Max. All the main screens and most detail screens were looked at in light mode on the 17e. Dark mode at large accessibility text was checked on nine screens. The main sheets and forms and the welcome screen were drawn in light mode on the 18 Pro Max, and the welcome screen and coursework form in dark mode too. The small one- and two-field sheets were not looked at one by one.
+Done on 25 Dec 2026 in Demo mode, on an iPhone 17e and an iPhone 18 Pro Max. All the main screens and most detail screens were looked at in light mode on the 17e. Dark mode at large accessibility text was checked on nine screens. The main sheets and forms and the welcome screen were drawn in light mode on the 18 Pro Max, and the welcome screen and coursework form in dark mode too. The small one- and two-field sheets were not looked at one by one. A last sweep opened 38 screens on the 18 Pro Max in dark mode at large accessibility text and found nothing that needed fixing. Not every screen was checked in every combination of phone, colour mode and text size.
+
+Left as they are: forms use the system's grey or black background instead of the page colour, and at large accessibility text a long empty-state title can be cut short by the system view.
 
 | Found | Fixed |
 |---|---|

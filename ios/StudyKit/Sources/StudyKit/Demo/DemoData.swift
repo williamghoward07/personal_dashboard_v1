@@ -64,8 +64,8 @@ struct DemoData {
         put(BbSessionOverride(action: "attach", contentId: "demo-b1", sessionUid: "demo-s2"))
         put(BbKeyDate(category: "formative", contentId: "demo-b2", courseId: "demo-c2", dueOn: day(8), fingerprint: "demo-1", quote: "outlines are due at the end of next week", status: "suggested", title: "Presentation outline"),
             BbKeyDate(category: "summative", contentId: "demo-b2", courseId: "demo-c2", dueOn: day(20), fingerprint: "demo-2", quote: "presentations take place in the final week", status: "confirmed", title: "Group presentation"))
-        put(BbAnnouncement(bbId: "_31", bodyText: "Tomorrow's practical starts in the Map Room. Bring a laptop with the mapping plug-in installed.", courseId: "demo-c3", postedAt: at(-1, "16:20"), title: "Before the practical", url: "https://example.com/a1"),
-            BbAnnouncement(bbId: "_32", bodyText: "Reading for the next lecture has been added to the list.", courseId: "demo-c1", postedAt: at(-4, "09:10"), readAt: at(-3, "08:00"), title: "New reading", url: "https://example.com/a2"))
+        put(BbAnnouncement(id: "demo-n1", bbId: "_31", bodyText: "Tomorrow's practical starts in the Map Room. Bring a laptop with the mapping plug-in installed.", courseId: "demo-c3", postedAt: at(-1, "16:20"), title: "Before the practical", url: "https://example.com/a1"),
+            BbAnnouncement(id: "demo-n2", bbId: "_32", bodyText: "Reading for the next lecture has been added to the list.", courseId: "demo-c1", postedAt: at(-4, "09:10"), readAt: at(-3, "08:00"), title: "New reading", url: "https://example.com/a2"))
         put(BbSyncRun(counts: ["courses": 3], finishedAt: at(-1, "18:05"), ok: true, startedAt: at(-1, "18:02"), trigger: "manual"))
 
         put(AcademicYear(id: "demo-y1", name: "First year", startDate: day(-80)))

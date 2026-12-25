@@ -20,7 +20,7 @@ struct ListsView: View {
             }
             .pickerStyle(.segmented).padding(.horizontal, 20).padding(.vertical, 8).background(Theme.background)
         }
-        .navigationTitle(page.rawValue)
+        .navigationTitle(page.rawValue).navigationBarTitleDisplayMode(.inline)
     }
 }
 

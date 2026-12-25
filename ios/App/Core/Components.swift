@@ -7,7 +7,7 @@ extension View {
     /// The look of every list screen.
     func studyList() -> some View {
         listStyle(.insetGrouped).scrollContentBackground(.hidden).background(Theme.background).foregroundStyle(Theme.text)
-            .contentMargins(.bottom, 24, for: .scrollContent)
+            .listSectionSpacing(.compact).contentMargins(.bottom, 24, for: .scrollContent)
     }
     /// Pull to refresh the whole app.
     func syncsOnPull(_ model: AppModel) -> some View { refreshable { await model.refresh(force: true) } }

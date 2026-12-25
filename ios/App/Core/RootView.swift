@@ -57,7 +57,7 @@ private struct TabStack<Content: View>: View {
         VStack(alignment: .trailing, spacing: 8) {
             Button { model.sheet = .capture("") } label: {
                 Image(systemName: "square.and.pencil").font(.title2.weight(.semibold)).foregroundStyle(.white)
-                    .frame(width: 56, height: 56).background(Theme.fill, in: .circle).overlay(Circle().stroke(Theme.background, lineWidth: 2))
+                    .frame(width: 56, height: 56).background(Theme.fill, in: .circle).overlay(Circle().stroke(Theme.background, lineWidth: 2)).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             }
             .accessibilityLabel("Capture").accessibilityHint("Adds a todo or a note")
             .padding(.trailing, 16)

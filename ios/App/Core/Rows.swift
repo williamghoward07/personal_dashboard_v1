@@ -49,6 +49,7 @@ extension SessionWithPrep {
 /// One thing on a day.
 struct AgendaRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var size
     let item: CalendarLogic.DayItem
 
     var body: some View {
@@ -63,14 +64,16 @@ struct AgendaRow: View {
     }
     private func time(_ start: String, _ end: String?) -> String { SessionLogic.formatTime(start: start, end: end) }
     private func row(_ when: String, _ title: String, _ detail: String?, _ symbol: String, _ color: String, _ session: SessionWithPrep? = nil) -> some View {
-        Label {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            // At the largest text sizes the words need the width more than the icon does.
+            if !size.isAccessibilitySize { Image(systemName: symbol).foregroundStyle(Theme.named(color)).frame(width: 28) }
             VStack(alignment: .leading, spacing: 3) {
                 if !when.isEmpty { Text(when).font(.subheadline.monospacedDigit()).foregroundStyle(Theme.secondary) }
                 Text(title).font(.body.weight(.medium)).foregroundStyle(Theme.text)
                 if let detail, !detail.isEmpty { Text(detail).font(.subheadline).foregroundStyle(Theme.secondary) }
                 if let session { PrepTags(session: session) }
             }
-        } icon: { Image(systemName: symbol).foregroundStyle(Theme.named(color)) }
+        }
         .accessibilityElement(children: .combine)
     }
 }

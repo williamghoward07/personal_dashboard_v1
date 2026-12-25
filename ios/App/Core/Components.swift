@@ -32,7 +32,7 @@ struct Tick: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: done ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(done ? color : Theme.secondary)
-                .frame(width: 44, height: 44).contentShape(.rect)
+                .frame(width: 44, height: 44).contentShape(.rect).dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         .buttonStyle(.borderless)
         .sensoryFeedback(.success, trigger: done) { $1 }

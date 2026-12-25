@@ -3,6 +3,8 @@
 Moved out of `CLAUDE.md` on 2026-10-01.
 
 ## Bugs (bounded, fix first)
+- Follow-ups can't be ticked on the website: it writes `completed_at`, but the
+  live `follow_ups` table still has `done`. The iPhone app handles both.
 - Money: hidden accounts are not actually hidden — the toggle saves
   `is_hidden`, but nothing filters on it (and the headline balance still
   includes them). *Re-verify: `MoneyBoard.tsx` now filters `is_hidden` in the
@@ -37,6 +39,6 @@ Moved out of `CLAUDE.md` on 2026-10-01.
   after the density overhaul decision; a whole-app UI pass using the
   Perplexity home screen as the visual reference; a widget for Claude
   session/weekly usage (no source for that data identified yet).
-- **Platform**: web push notifications to the phone (PWA). Approach
+- **Platform**: notifications on the phone (now the iPhone app). Approach
   undecided.
 

@@ -6,6 +6,28 @@ Take this into the Claude Project and brain-dump against it.*
 
 ---
 
+## iPhone app (`ios/`, Dec 2026)
+
+A native SwiftUI app for iOS 18+, for the same data and the same Google
+sign-in as the website. It replaces the PWA plan.
+
+- **Tabs:** Today (what now), Calendar (week strip and agenda), Study (work
+  list, sessions, workspaces, tests, announcements, coursework), Lists (todos,
+  inbox, habits), More (People, Money, Bible, Research, Apps, AI usage, Sync,
+  Settings). Search and Capture are on every tab.
+- **Works offline:** everything last synced is readable, and most changes
+  wait and send later. Calendar, timer, AI, balances and imports need a
+  connection and say so.
+- **Outside the app:** a Today widget (home and lock screen), a share sheet
+  that saves links to a workspace, a todo or the inbox, and quick-capture
+  shortcuts for Siri and the Action button.
+- **Website only:** PDF statement import, the gstack bank, the Blackboard
+  sync and AI pass, notes documents, workspace layout, connecting services,
+  Alexa. Each with its reason in `docs/ios/UX-AUDIT.md`.
+- **Demo:** the whole app runs on made-up data without signing in.
+
+---
+
 ## What it is today
 
 A personal, single-user web dashboard (Next.js 16 + Supabase + Gemini,
@@ -201,7 +223,7 @@ Status legend: ✅ works · ⚠️ works but rough · 🐛 known bug · 🚧 hal
 
 ## What's decided about direction (2026-09-01)
 
-- **Phone = PWA**, not a native app (native needs a paid Apple developer
+- ~~Phone = PWA~~: replaced in Dec 2026 by the native app in `ios/`. The old reasoning: not a native app (native needs a paid Apple developer
   account, which I won't buy). Install to home screen, offline reads +
   queued writes, push, share-sheet capture.
 - **Keep Gemini**, fix its UX (explicit modes, better prompts).

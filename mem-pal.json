@@ -1,0 +1,25 @@
+{
+  "parts": [
+    {"name": "Web dashboard", "kind": "front", "does": "Brings tasks, study, habits, people and money together in customisable widgets.", "state": "partly", "at": "app/components"},
+    {"name": "iPhone app", "kind": "front", "does": "Shows today's plan, coursework and lists, with quick capture and search.", "state": "partly", "at": "ios/App"},
+    {"name": "StudyKit", "kind": "back", "does": "Keeps a local copy of dashboard records and queues changes for the iPhone app.", "state": "works", "at": "ios/StudyKit/Sources/StudyKit"},
+    {"name": "Dashboard API", "kind": "back", "does": "Handles search, capture, calendar changes, account sync and Blackboard uploads.", "state": "partly", "at": "app/api"},
+    {"name": "Blackboard extension", "kind": "front", "does": "Collects course updates and extracts document text in Chrome.", "state": "partly", "at": "extension/src"},
+    {"name": "Coursework and deadlines", "kind": "back", "does": "Matches course material to lectures and finds due dates in documents and notices.", "state": "works", "at": "lib/blackboard"},
+    {"name": "Time block planner", "kind": "back", "does": "Fits selected tasks into gaps between existing calendar events.", "state": "works", "at": "lib/timeblock"},
+    {"name": "Supabase tables", "kind": "data", "does": "Store tasks, settings, study material, contacts and transactions for both apps.", "state": "partly", "at": "supabase/migrations"}
+  ],
+  "links": [
+    {"from": "Web dashboard", "to": "Dashboard API", "label": "searches and confirms new entries"},
+    {"from": "Web dashboard", "to": "Supabase tables", "label": "loads widgets and saves changes"},
+    {"from": "Web dashboard", "to": "Coursework and deadlines", "label": "shows due dates and lecture prep"},
+    {"from": "Web dashboard", "to": "Time block planner", "label": "passes tasks and busy periods"},
+    {"from": "iPhone app", "to": "StudyKit", "label": "reads saved lists and queues edits"},
+    {"from": "StudyKit", "to": "Dashboard API", "label": "runs searches and schedules events"},
+    {"from": "StudyKit", "to": "Supabase tables", "label": "syncs records through the REST API"},
+    {"from": "Blackboard extension", "to": "Dashboard API", "label": "uploads course data and document text"},
+    {"from": "Dashboard API", "to": "Coursework and deadlines", "label": "processes new course material"},
+    {"from": "Dashboard API", "to": "Supabase tables", "label": "searches records and saves uploads"},
+    {"from": "Coursework and deadlines", "to": "Supabase tables", "label": "reads course text and saves key dates"}
+  ]
+}
